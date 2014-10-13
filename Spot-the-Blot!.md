@@ -1,2 +1,4 @@
-Donts in real-world code - and why they are evil
+Donts spotted in real-world code
+
+[Evil Flags](https://github.com/kleopatra/swingempire-fx/wiki/Evil-flags)
 
