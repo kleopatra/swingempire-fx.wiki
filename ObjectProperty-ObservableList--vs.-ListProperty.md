@@ -18,14 +18,14 @@ Both the selectionModel and the skin must (and do!) listen to changes of the ite
 
 [RT-15793](https://javafx-jira.kenai.com/browse/RT-15793) comes with an example (yeah, like them, too :-), its guts:
 
-   ListView listView = new ListView();
-   ObservableList list = FXCollections.observableArrayList();
-   listView.setItems(list);
-   list.add("toto");
+    ListView listView = new ListView();
+    ObservableList list = FXCollections.observableArrayList();
+    listView.setItems(list);
+    list.add("toto");
 
 The snippet replaces the view's items with another list and then add an item to the newList: it didn't show up before adding the smelly code at the beginning. The evaluation in the report pin-pointed the reason to replacing one empty list (that's internally created in the listView's parameterless constructor) by another empty list. In fact it happens with any new list with
 
-   list.equals(listView.getItems());
+    list.equals(listView.getItems());
 
 Natural suspect was the property itself. Adding a ChangeListener revealed that it didn't fire a changeEvent when replacing the list. ObjectPropertyBase notification handling looks unsuspicious: 
 
