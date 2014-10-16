@@ -1,0 +1,1 @@
+Musings, experiences around FX properties and binding
