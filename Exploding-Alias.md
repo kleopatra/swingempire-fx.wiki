@@ -25,7 +25,7 @@ All code inside the skin: listening to items property and to changes of its cont
         ...
     }
 
-Now the quick fix for [RT-15793](https://javafx-jira.kenai.com/browse/RT-15793)in the ComboBox itself:
+Now the quick fix for [RT-15793](https://javafx-jira.kenai.com/browse/RT-15793) in the ComboBox itself:
 
     private ObjectProperty<ObservableList<T>> items = new SimpleObjectProperty<ObservableList<T>>(this, "items") {
         @Override protected void invalidated() {
@@ -40,3 +40,6 @@ Now the quick fix for [RT-15793](https://javafx-jira.kenai.com/browse/RT-15793)i
     };
 
 Spot the blot?
+
+Took me a while - started with being plain confused of [RT-38731](https://javafx-jira.kenai.com/browse/RT-38731) being virulent for a ComboBox as well as for a ChoiceBox: the hack above should have worked for the CombBox (ChoiceBox probably was simply forgotten).
+
