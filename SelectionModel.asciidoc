@@ -1,0 +1,33 @@
+# Notes on MultipleSelectionModel
+
+SelectedIndices / SelectedItems: self-update on changes to backing list is different
+
+|===
+|Backing List |Indices | Items
+
+|permutated
+|typically all values changed -> replaced
+|permutated 
+
+|updated
+|unchanged
+|updated
+
+|added
+|unchanged above, value increased below -> replaced (maybe updated?)
+|unchanged
+
+|removed
+|unchanged above, removed at, value increased below -> removed/replaced
+|removed at, all others unchanged
+
+|single replaced (== set(i, item)) 
+|unchanged
+|replaced
+
+|block replaced (setAll, ?)
+|removed (?), maybe unchanged in bounded blocks?
+|removed (?), maybe replaced in bounded blocks? 
+
+|=== 
+
