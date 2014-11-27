@@ -2,8 +2,9 @@
 
 SelectedIndices / SelectedItems: self-update on changes to backing list is different
 
+[cols="3*", options = "header"]
 |===
-|Backing List |Indices | Items
+|Backing List |Indices |Items
 
 |permutated
 |typically all values changed -> replaced
@@ -14,7 +15,9 @@ SelectedIndices / SelectedItems: self-update on changes to backing list is diffe
 |updated
 
 |added
-|unchanged above, value increased below -> replaced (maybe updated?)
+|unchanged above, 
+value increased below 
+-> replaced (maybe updated?)
 |unchanged
 
 |removed
