@@ -52,4 +52,6 @@ public void select(T item) {
 }
 ----
 
-The properties fire at the time of calling their setters, internal state is unstable between those calls. Control has shifted from the bean to its properties.
+The properties fire at the time of calling their setters, control has shifted from the bean to its properties. As internal state is unstable between those calls. Listeners to the first must not access the second on receiving the notification .. as they can't know which is the first to fire, they cannot rely on the bean being stable, ever. 
+
+What to do now? The ol' trick Platform.runLater() scattered all over application code? Stumped .. 
