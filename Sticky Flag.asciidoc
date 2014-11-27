@@ -1,8 +1,12 @@
 Boolean flags are used as a quick solution for conditional code execution.
 
+[source, java]
+----
     boolean flag;
     protected void callback(V change) {
-        flag = someCondition(change);
+        if (someCondition(change)) {
+            flag = true;
+        }
         // here we update stuff that eventually will trigger changed
     } 
     protected void changed(T value) {
@@ -16,7 +20,7 @@ Boolean flags are used as a quick solution for conditional code execution.
             doStuff(value);
         }
     }
-
+----
 Spot the blot? 
 
 
