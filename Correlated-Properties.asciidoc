@@ -1,0 +1,55 @@
+= Expect Pain if Properties Aren't Orthogonal!
+
+Properties - ol' style bean properties just the same as blinky fx properties - work best if they are orthogonal to each other. They pose problems - again, both types - if they are somehow correlated. Which might happen in nasty Real World more often than we like. 
+
+As an (concededly contrived) example take the twosome selectedIndex/selectedItem: the index points to the position of the item in a (thought as) list if it is contained, or is negative if not. Updating one requires to update the other as well. 
+
+A rule (faintly remember it's in beans spec) in beans context is to update internal state completely before broadcasting any change. Something like:
+
+[source, java]
+----
+private index;
+private item;
+
+public void setItem(T item) {
+    int oldIndex = getIndex();
+    T oldItem == getItem();
+    this.index = indexOf(item);
+    this.item = item; 
+    firePropertyChange("index", oldIndex, getIndex());
+    firePropertyChange("item", oldItem, getItem());
+}
+
+// similar for setIndex ..
+----
+
+Listeners are only notified _after_ internals are stabilized, property sequence of notification - either "index" or "item" - doesn't matter. That's possible because the bean has full control about when and what to fire. 
+
+How to achieve the same with FX properties? The pattern in SelectionModel:
+
+[source, java]
+----
+Property<T> theRealItemProperty = new SimpleObjectProperty<>();
+ReadOnlyProperty<T> readOnlyWrapper = new ReadOnlyObjectProperty(theRealItemProperty);
+/**
+ * Public access is read-only
+ */ 
+public final ReadOnlyProperty<T> itemProperty() {
+    return readOnlyWrapper;
+}
+/**
+ *  Setting allowed for subclasses only (and mis-behaving package neighbors ;-)
+ */
+protected final void setItem(T item) {
+    theRealItemProperty.set(item);
+}
+/**
+ * Special setting api for general public
+ */
+public void select(T item) {
+   setItem(item);
+   setIndex(indexOf(item));
+}
+----
+
+The properties fire at the time of calling their setters, internal state is unstable between those calls. Control has shifted from the bean to its properties.
