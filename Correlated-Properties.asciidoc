@@ -30,12 +30,12 @@ How to achieve the same with FX properties? The pattern in SelectionModel:
 [source, java]
 ----
 Property<T> theRealItemProperty = new SimpleObjectProperty<>();
-ReadOnlyProperty<T> readOnlyWrapper = new ReadOnlyObjectProperty(theRealItemProperty);
+ReadOnlyProperty<T> readOnlyItemProperty = new ReadOnlyObjectProperty(theRealItemProperty);
 /**
  * Public access is read-only
  */ 
 public final ReadOnlyProperty<T> itemProperty() {
-    return readOnlyWrapper;
+    return readOnlyItemProperty;
 }
 /**
  *  Setting allowed for subclasses only (and mis-behaving package neighbors ;-)
@@ -47,8 +47,8 @@ protected final void setItem(T item) {
  * Special setting api for general public
  */
 public void select(T item) {
-   setItem(item);
    setIndex(indexOf(item));
+   setItem(item);
 }
 ----
 
