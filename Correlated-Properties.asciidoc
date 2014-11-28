@@ -56,7 +56,9 @@ The properties fire at the time of calling their setters, control has shifted fr
 
 What to do now, either on owning bean or client side? Somehow defer the fire? The ol' trick Platform.runLater() scattered all over application code? Stumped .. 
 
-The solution: use https://github.com/TomasMikula/ReactFX/wiki/InhiBeans[ReactFX' InhiBeans]. It's a complete stand-in for all xxObservable/Value/Property - so if you have full control about instantiating the properties, simply swith the imports to reference the corresponding reactFx packages. When updating correlated properties, surroung them with a guard:
+== The solution
+
+use https://github.com/TomasMikula/ReactFX/wiki/InhiBeans[ReactFX' InhiBeans]. It's a complete stand-in for all xxObservable/Value/Property - so if you have full control about instantiating the properties, simply swap the imports to reference the corresponding reactFx packages. When updating correlated properties, surroung them with a guard:
 
 [source, java]
 ----
