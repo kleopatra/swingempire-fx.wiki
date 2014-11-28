@@ -55,3 +55,17 @@ public void select(T item) {
 The properties fire at the time of calling their setters, control has shifted from the bean to its properties. As internal state is unstable between those calls, listeners to the first must not access the second on receiving the notification .. as they can't know which is the first to fire, they cannot rely on the bean being stable, ever. 
 
 What to do now, either on owning bean or client side? Somehow defer the fire? The ol' trick Platform.runLater() scattered all over application code? Stumped .. 
+
+The solution: use https://github.com/TomasMikula/ReactFX/wiki/InhiBeans[ReactFX' InhiBeans]. It's a complete stand-in for all xxObservable/Value/Property - so if you have full control about instantiating the properties, simply swith the imports to reference the corresponding reactFx packages. When updating correlated properties, surroung them with a guard:
+
+[source, java]
+----
+public void select(T item) {
+   Guard guard = Guard.multi(theRealItemProperty.guard(), theRealIndexProperty.guard());
+   setIndex(indexOf(item));
+   setItem(item);
+   guard.close();
+}
+----
+
+Working nicely, just in case I missed something and anybody comes up with a better solution, http://stackoverflow.com/q/27186755/203657[watch my question on SO]
