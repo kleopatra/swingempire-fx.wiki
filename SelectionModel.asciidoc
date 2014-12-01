@@ -1,6 +1,70 @@
 # Notes on MultipleSelectionModel
 
-SelectedIndices / SelectedItems: self-update on changes to backing list is different
+## Overview
+
+Has two semantic blocks with two main state properties, each:
+
+SingleSelection (SS):: 
+* SelectedItem: an item that's regarded as selected, may or may not be contained in the backing list
+* SelectedIndex: the position of selectedItem in a the backing list or -1 if uncontained item 
+
+MultipleSelection (MS)::
+* SelectedItems: all items in the backing list that are selected
+* SelectedIndices: the positions of the selectedItems in the backing list
+
+Note the invariants of the selected** lists: they have the same size, the indices are sorted, items are contained in the backing list
+
+[source, java]
+----
+assertEquals(selectedIndices.size(), selectedItems.size());
+for(i=1; i < indices.size(); i++)
+    assertTrue(indices.get(i-1) < indices.get(i);
+for(i = 0; i < indices.size(); i++)
+    assertEquals(items.get(indices.get(i)), selectedItems.get(i));
+----
+
+The model must update its selection state on changes to the backing list. For added/remove changes, the change in selection index/indices depends on whether each selected index is above (`index < change.getFrom()`), at (`index == change.getFrom()`) or below (ìndex > change.getFrom()`)
+
+## SelectedIndex / SelectedItem
+
+[cols="3*", options = "header"]
+|===
+|Backing List |Index |Item
+
+|permutated 
+|value changed
+|unchanged
+ 
+|updated
+|unchanged
+|unchanged
+
+|added
+|unchanged above, value increased at/below
+|unchanged
+
+|removed
+|unchanged above, removed at, value decreased below
+|removed at, unchanged otherwise
+
+|single replaced
+
+== set(i, item)
+
+|unchanged
+|set to replaced item
+
+|block replaced
+
+== setAll(..), ? 
+|removed (?)
+|removed (?) 
+
+|===
+
+## SelectedIndices / SelectedItems
+
+self-update on changes to backing list is different
 
 [cols="3*", options = "header"]
 |===
@@ -33,13 +97,13 @@ value increased below
 
 |single replaced 
 
-(== set(i, item)) 
+== set(i, item) 
 |unchanged
 |replaced
 
 |block replaced 
 
-(== setAll, ?)
+== setAll, ?
 |removed (?), 
 
 maybe unchanged in bounded blocks?
