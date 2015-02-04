@@ -113,3 +113,39 @@ maybe replaced in bounded blocks?
 
 |=== 
 
+## SelectedIndices / SelectedItems on Tree
+
+Notes:
+ 
+* when collapsing a branch that contains selectedItems in its subtree, the item itself gets selected
+* while self-update is similar to the changes in list-backed selection, the "delta" in removes/adds must account for all expanded children of the subtree/s in question
+* right now (as of 8u40b20) correct self-update is not possible because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://javafx-jira.kenai.com/browse/RT-39644. Particularly, this effects non-contiguous changes in the children
+
+[cols="3*", options = "header"]
+|===
+|Backing Tree |Indices |Items
+
+|treeValueChanged 
+|no change
+|update (?)
+
+|treeGraphicChanged
+|no change
+|no change
+
+|branchCollapsed
+|no change above, 
+removed at/in subtree,  
+value decreased below
+
+|removed at/in subtree, 
+no change otherwise
+
+|branchExpanded
+|no change above, 
+value increased below
+|no change
+
+|childrenModified
+|see list changes
+|see list changes
