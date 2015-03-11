@@ -1,0 +1,21 @@
+= Test against Core ListViewTest
+
+Trigger: MultipleSelectionModelBase needs a total overhaul (IMO), for https://javafx-jira.kenai.com/browse/RT-40188[several reasons] - biased me proposed to start with my replacement AbstractSelectionModelBase (see https://github.com/kleopatra/swingempire-fx/tree/master/fx8-swingempire/src/java/de/swingempire/fx/scene/control/selection[package ..control/selection]). Doing so requires - as correctly noted by Jonathan - to pass existing tests in openjdk.
+
+The concrete class to test would be SimpleListSelectionModel (in the package referenced above) against the corresponding core test class https://github.com/kleopatra/swingempire-fx/blob/master/fx8-swingempire/src/test/de/swingempire/fx/scene/control/selection/ListViewTestSimple8u60b5.java[ListViewTest], adapted to use the replacement model. 
+
+The adjustments include
+
+* comment and fail (but conditionally ignore those fails, so they neither get forgotten nor scatter the test results) all tests that access internal core test utils
+* extract all listView instantiations into a factory method that explicitly replaces the selectionModel
+
+Excluding leads to skipping 19 tests, leaving 94 to run. From these, I got 8 test failure:
+
+* _rt_37360_ exposed a TBD note in clearAndSelect, that didn't turn up in my own tests due to incorrect test assumptions 
+* _ensureSelectionIsCorrectWhenItemsChange_ - basically testing that selection state is cleared out if the underlying items list is replaced by another list - that exposed a corner-case in my implementation if both lists contain a single item each
+* _rt_38341_, _rt_38787_remove_b_c_, _rt_38787_remove_b_, _rt_16068_middleElement_selectAndRemove_ which are all about change of selection state if the selectedItem is removed. The core implementation is open to debate, as of https://javafx-jira.kenai.com/browse/RT-30931[RT_30931]. My implementation intentionally differs from core: it keeps the selected index constant while core decreases it by one.
+* _rt_35039_ tests behaviour when replacing the underlying list with a new list that contains the old selectedItem. Requirement in the bug report (on ComboBox) was to keep it selected, my expectation was to clean up all state. Might a candidate for further customization support.
+* _rt_31200_ which tests the number of calls to cell.updateItem and on my machine fails with ListViewBitSelectionModel as well, so didn't bother to dig further.
+
+Pretty good for a PoC implementation :-)
+ 
