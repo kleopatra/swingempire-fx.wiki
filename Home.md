@@ -4,7 +4,7 @@ Random notes on themes around fx:
 
 [Properties and Binding](https://github.com/kleopatra/swingempire-fx/wiki/Properties-and-Binding)
 
-[SelectionModel](https://github.com/kleopatra/swingempire-fx/wiki/SelectionModel)
+[Notes on SelectionModels](https://github.com/kleopatra/swingempire-fx/wiki/SelectionModelBase)
 
 [Spot the Blot!](https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot!)
 
