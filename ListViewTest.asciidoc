@@ -17,5 +17,10 @@ Excluding leads to skipping 19 tests, leaving 94 to run. From these, I got 8 tes
 * _rt_35039_ tests behaviour when replacing the underlying list with a new list that contains the old selectedItem. Requirement in the bug report (on ComboBox) was to keep it selected, my expectation was to clean up all state. Might a candidate for further customization support.
 * _rt_31200_ which tests the number of calls to cell.updateItem and on my machine fails with ListViewBitSelectionModel as well, so didn't bother to dig further.
 
-Pretty good for a PoC implementation :-)
- 
+Just for completeness: did the same for two more core tests pointed to by Jonathan, namely https://github.com/kleopatra/swingempire-fx/blob/master/fx8-swingempire/src/test/de/swingempire/fx/scene/control/selection/SelectionModelImplTestSimple8u60b5.java[SelectionModelImplTest] and https://github.com/kleopatra/swingempire-fx/blob/master/fx8-swingempire/src/test/de/swingempire/fx/scene/control/selection/MultipleSelectionModelImplTestSimple8u60b5.java[MultipleSelectionModelImplTest] - with two failures:
+
+* _rt_30356_ in the first - same intentional difference on removing the item at selected index
+* _testNullListViewInSelectionModel_ in the latter - that's the difference for an eternal argument what to throw if null isn't allowed as parameter value (mine throws NullPointerException as suggested by Bloch, core model throws IllegalArgumentException) 
+
+An aside: using static observable mutable test data (and infact mutate it!) leads to rather weird and highly indeterministic test behaviour, whatever the underlying model implemenation is .. simply don't.
+
