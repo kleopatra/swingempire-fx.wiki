@@ -1,4 +1,4 @@
 https://github.com/kleopatra/swingempire-fx/wiki/SelectionModel[Notes on MultipleSelectionModel] contains an overview about expected change notifications from observable selection state due to changes in the underlying data structure.
 
-https://github.com/kleopatra/swingempire-fx/wiki/ListViewTest[Testing SimpleListViewSelectionModel against core ListViewTest] summary of results
+https://github.com/kleopatra/swingempire-fx/wiki/ListViewTest[Testing SimpleXXSelectionModel against core tests] summary of results
 
