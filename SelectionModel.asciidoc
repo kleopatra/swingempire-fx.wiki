@@ -126,18 +126,18 @@ value increased below
 |single replaced 
 
 `set(i, item)` 
-|unchanged
-|-> replaced
+|<<Must-have configuration options, unchanged>>
+|<<Must-have configuration options, replaced>>
+
+-> replaced
 
 |block replaced 
 
 `setAll(..)`, `setItems(...)`
 |all removed
-(maybe unchanged in bounded blocks?)
 
 -> removed
 |all removed 
-(maybe replaced in bounded blocks?) 
 
 -> removed
 |=== 
