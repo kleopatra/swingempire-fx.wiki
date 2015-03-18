@@ -92,7 +92,7 @@ Requirements for the exact self-update on data changes might vary across applica
 
 == SelectedIndices / SelectedItems
 
-self-update on changes to backing list is different
+Self-update on changes to backing list
 
 [cols="3*", options = "header"]
 |===
@@ -122,22 +122,24 @@ value increased below
 
 |removed at, all others unchanged
 
+-> removed
 |single replaced 
 
 `set(i, item)` 
 |unchanged
-|replaced
+|-> replaced
 
 |block replaced 
 
 `setAll(..)`, `setItems(...)`
 |all removed
+(maybe unchanged in bounded blocks?)
 
-maybe unchanged in bounded blocks?
+-> removed
 |all removed 
+(maybe replaced in bounded blocks?) 
 
-maybe replaced in bounded blocks? 
-
+-> removed
 |=== 
 
 Note:
