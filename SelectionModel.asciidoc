@@ -1,6 +1,6 @@
-# Notes on MultipleSelectionModel
+= Notes on MultipleSelectionModel
 
-## Overview
+== Overview
 
 Has two semantic blocks with two main state properties, each:
 
@@ -23,7 +23,7 @@ for(i = 0; i < indices.size(); i++)
     assertEquals(items.get(indices.get(i)), selectedItems.get(i));
 ----
 
-The model must update its selection state on changes to the backing list. For added/remove changes, the change in selection index/indices depends on whether each selected index is above (`index < change.getFrom()`), at (`index == change.getFrom()`) or below (ìndex > change.getFrom()`)
+The model must update its selection state on changes to the backing list. For added/remove changes, the change in selection index/indices depends on whether each selected index is above (`index < change.getFrom()`), at (`index == change.getFrom()`) or below (`index > change.getFrom()`)
 
 ## SelectedIndex / SelectedItem
 
@@ -44,25 +44,53 @@ The model must update its selection state on changes to the backing list. For ad
 |unchanged
 
 |removed
-|unchanged above, removed at, value decreased below
-|removed at, unchanged otherwise
+|unchanged above, <<Must-have configuration options,
+removed at>>, value decreased below
+|<<Must-have configuration options,
+removed at>>, unchanged otherwise
 
 |single replaced
 
-== set(i, item)
+ `set(i, item)`
 
-|unchanged
-|set to replaced item
+|<<Must-have configuration options, unchanged>>
+
+|<<Must-have configuration options,
+set to replaced item>>
 
 |block replaced
 
-== setAll(..), ? 
-|removed (?)
-|removed (?) 
+`setAll(..)`, `setItems(..)` 
+|<<Must-have configuration options,
+removed>> 
+|<<Must-have configuration options,
+removed>>  
 
 |===
 
-## SelectedIndices / SelectedItems
+=== Must-have configuration options
+
+Requirements for the exact self-update on data changes might vary across applications, particularly for
+
+* removing the selectedItem (covered in https://javafx-jira.kenai.com/browse/RT-30931[RT-30931], though none of the suggestions by UX is actually implemented): options might be 
+** clear selectedIndex, keep focusedIndex unchanged - clears selectedItem
+** keep selectedIndex/focusedIndex unchanged, implicitly changes selectedItem to the item following the removed item
+** decrease selectedIndex/focusedIndex, implicitly changes selectedItem to the item preceding the removed item, which is implemented in all core models 
+** UX suggests to keep unchanged/decreased depending on sort order 
+** ??
+ 
+* replacing the selectedItem
+** increase selectedIndex/focusedIndex, implicitly changes the selectedItem to the item following the replaced item. This is implemented in all core models. Effectively treats the replaced as an insert-before. 
+** keep selectedIndex/focusedIndex unchanged, implicitly changes the selectedItem to the replaced item
+
+* replacing all data, either by `items.setAll(....)` or `control.setItems(newItems)` - both are semantically equivalent, though core implementations https://javafx-jira.kenai.com/browse/RT-38899[don't honor the equivalence]
+** clear all selection state
+** keep selectedItem if contained in new data - this is implemented in core models
+** keep selectedItem if it were external to the old data - this is implemented in core models
+
+* ??
+
+== SelectedIndices / SelectedItems
 
 self-update on changes to backing list is different
 
@@ -78,18 +106,17 @@ self-update on changes to backing list is different
 
 |updated
 |unchanged
-|updated
+|-> updated
 
 |added
 |unchanged above, 
 value increased below 
 
--> replaced (maybe updated?)
+-> replaced
 |unchanged
 
 |removed
 |unchanged above, removed at, value increased below 
-
 
 -> removed/replaced
 
@@ -97,29 +124,34 @@ value increased below
 
 |single replaced 
 
-== set(i, item) 
+`set(i, item)` 
 |unchanged
 |replaced
 
 |block replaced 
 
-== setAll, ?
-|removed (?), 
+`setAll(..)`, `setItems(...)`
+|all removed
 
 maybe unchanged in bounded blocks?
-|removed (?), 
+|all removed 
 
 maybe replaced in bounded blocks? 
 
 |=== 
 
+Note:
+ 
+* -> denotes the list change event type to fire 
+* the table lists the behaviour of the observableLists (or their controllers), <<Must-have configuration options, configuration options>> of the single selection state might change the summed up state because the list must contain the selectedIndex/Item (except for external selectedItems)
+
 ## SelectedIndices / SelectedItems on Tree
 
 Notes:
  
-* when collapsing a branch that contains selectedItems in its subtree, the item itself gets selected
+* when collapsing a TreeItem that contains the selectedItem in its subtree, the item itself gets selected in some contexts. Selections other than the selectedItem are removed. Might be added to <<Must-have configuration options>>
 * while self-update is similar to the changes in list-backed selection, the "delta" in removes/adds must account for all expanded children of the subtree/s in question
-* right now (as of 8u40b20) correct self-update is not possible because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://javafx-jira.kenai.com/browse/RT-39644. Particularly, this effects non-contiguous changes in the children
+* right now (as of 8u40) correct self-update is not possible for core TreeItems because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://javafx-jira.kenai.com/browse/RT-39644. Particularly, this effects non-contiguous changes in the children. TreeItemX and TreeSimpleSelectionModel behave as expected (cough... modulo known issues ..).
 
 [cols="3*", options = "header"]
 |===
@@ -127,7 +159,7 @@ Notes:
 
 |treeValueChanged 
 |no change
-|update (?)
+|-> updated 
 
 |treeGraphicChanged
 |no change
@@ -138,14 +170,41 @@ Notes:
 removed at/in subtree,  
 value decreased below
 
+-> removed/replaced
 |removed at/in subtree, 
 no change otherwise
 
+-> removed
 |branchExpanded
 |no change above, 
 value increased below
+
+-> replaced
 |no change
 
 |childrenModified
 |see list changes
 |see list changes
+
+|hide root
+|value decremented for all, <<Tree Configuration Options, root as selectedItem needs special casing>>
+
+-> replaced
+|no change
+
+|show root
+| value incremented for all
+
+-> replaced
+|no change
+
+|===
+
+=== Tree Configuration Options
+
+Hiding a root that is the selectedItem needs special casing, could be a must-have configuration, options similar to removeAt
+ 
+* select and focus the first child of the root - implemented in core on fixing https://javafx-jira.kenai.com/browse/RT-40278[RT-40278]
+* clear selected, focus first child of root
+
+ 
