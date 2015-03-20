@@ -151,7 +151,7 @@ Note:
 
 Notes:
  
-* when collapsing a TreeItem that contains the selectedItem in its subtree, the item itself gets selected in some contexts. Selections other than the selectedItem are removed. Might be added to <<Must-have configuration options>>
+* when collapsing a TreeItem that contains the selectedItem in its subtree, the item itself gets selected in some contexts. Selections other than the selectedItem are removed. Might be added to <<Must-have configuration options, configuration options>>, see also <<Tree Specifics, Tree Specifics>>
 * while self-update is similar to the changes in list-backed selection, the "delta" in removes/adds must account for all expanded children of the subtree/s in question
 * right now (as of 8u40) correct self-update is not possible for core TreeItems because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://javafx-jira.kenai.com/browse/RT-39644. Particularly, this effects non-contiguous changes in the children. TreeItemX and TreeSimpleSelectionModel behave as expected (cough... modulo known issues ..).
 
@@ -204,9 +204,20 @@ value increased below
 
 === Tree Configuration Options
 
-Hiding a root that is the selectedItem needs special casing, could be a must-have configuration, options similar to removeAt
+Tree Specifics
+
+* Hiding a root that is the selectedItem needs special casing, could be a must-have configuration, options similar to removeAt
  
-* select and focus the first child of the root - implemented in core on fixing https://javafx-jira.kenai.com/browse/RT-40278[RT-40278]
-* clear selected, focus first child of root
+** select and focus the first child of the root - implemented in core on fixing https://javafx-jira.kenai.com/browse/RT-40278[RT-40278]
+** clear selected, focus first child of root
+
+* Deleting a selected child might require different/more configuration options than a list
+** win7 explorer, folder view: selection changes to parent 
+** fx: selection changes to previous item 
+
+* Collapse branch which with selectedItem in its subtree
+** Eclipse project tree: parent of item is focused, other selections lost (those not in the subtree?), selection not restored on re-expand
+** FireFox Bookmark tree: selectedItem moved to collapsed parent, details view changed to parent, selection not restored on re-expand
+** Win7 Explorer - lead moved to collapsed parent, detail view unchanged, selection restored on re-expand
 
  
