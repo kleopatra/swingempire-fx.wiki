@@ -2,12 +2,12 @@
 
 Random notes on themes around fx:
 
-[Properties and Binding](https://github.com/kleopatra/swingempire-fx/wiki/Properties-and-Binding)
+https://github.com/kleopatra/swingempire-fx/wiki/Properties-and-Binding[Properties and Binding]
 
-https://github.com/kleopatra/swingempire-fx/wiki/SelectionModelOverview [Notes on SelectionModels]
+https://github.com/kleopatra/swingempire-fx/wiki/SelectionModelOverview[Notes on SelectionModels]
 
 https://github.com/kleopatra/swingempire-fx/wiki/Controls[Notes on Controls]
 
-[Spot the Blot!](https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot!)
+https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot![Spot the Blot!]
 
 
