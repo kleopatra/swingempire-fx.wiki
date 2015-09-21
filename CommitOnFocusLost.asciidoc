@@ -1,0 +1,29 @@
+= Commit Text Edits
+
+== Definition
+
+After a user edited a textual input they indicate the termination of the edit by one of various gestures
+
+* press a edicated key, typically ENTER (though might be others, like f.i. F2 in tabular contexts)
+* press/click a button that will process the changed data
+* simply tab away 
+
+The first two strong gestures, the last a more vague indication. 
+
+A commit might f.i. involve a conversion of the text into some other data type or simply trigger a _dirty_ marker such that sometime later the application doesn't forget to save any changed data. 
+
+== Detection
+
+Input controls like f.i. a TextField support commits via a dedicated key (_pending jw_ can we change/add the/a key easily?) - they fire an ActionEvent. Application code can listen and trigger what's needed. At the other end, client code on a button handler can pro-actively commit changes. 
+
+The last is trickier to detect: in fact only indirectly via observing a change of focus owner (either on the text input itself or the global owner on the scene). 
+
+== Advanced Support
+
+Since 8u40, JavaFx has a TextFormatter. The formatter has a value property that is kept in sync with a (text) control's text property at all times that are considered stable (aka: committed). Specifically, the field's text is updated whenever the formatter's value changes. The other way round, the formatter's value is updated when the text's input is committed. For a giving field/formatter pair, such a commit is
+
+* user hits ENTER
+* control looses focus
+* field.setText is called programmatically (this is only documented in the private class TextProperty in TextInputControl, strictly speaking it's unspecified!)
+
+
