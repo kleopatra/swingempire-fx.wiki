@@ -6,6 +6,8 @@ Random notes on themes around fx:
 
 [Notes on SelectionModels](https://github.com/kleopatra/swingempire-fx/wiki/SelectionModelOverview)
 
+https://github.com/kleopatra/swingempire-fx/wiki/Controls[Notes on Controls]
+
 [Spot the Blot!](https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot!)
 
 
