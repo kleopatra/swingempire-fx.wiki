@@ -1,4 +1,4 @@
-= (More or Less Random) Comments on Controls
+= Comments on Controls
 
 They are random due to being detected while browsing FX capabilities or turned up in questions at http://stackoverflow.com/questions/tagged/javafx-8[Stackoverflow]. Most - if not all - are problems that _really_ must be solved while developing real-world UIs.
 
