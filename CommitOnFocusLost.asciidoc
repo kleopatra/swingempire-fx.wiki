@@ -1,3 +1,5 @@
+NOTE: this is an abandoned draft ... the initial trigger was a bug (that's fixed) in committing, further intention was to explore extended usage of TextFormatter
+
 = Commit Text Edits
 
 == Definition
