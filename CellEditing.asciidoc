@@ -106,11 +106,32 @@ On the other hand, it _is_ the same as Node.focusedProperty: being so, I would e
 
 ==== API Design Accident on Collections Views
 
-TBD - see 
+TBD - see http://forums.oracle.com/forums/thread.jspa?threadID=2262713&tstart=0[early outline - 2011! - at Oracle forums]
+
+In short:
+
+* the service provider for client code that needs to control the editing life cyle is the collection view
+* the xxCellBehaviour is client code to the service
+* collection view's service api is too unspecific: allows either start or cancel, not commit
+* if client code wants to terminate edit, it has no option except trigger a cancel
+
+Without additional api on the collection views, it's most probably near-to impossible properly implement commit-on-focused-lost (whatever role "focused" plays).
+
+
+==== Focused of Editing Component
+
+The suggested workaround for client code that needs implementing commit-on-focusLost semantics is to register a listener to the focusedProperty of the editing component, f.i. the textField that receives the input. In this case the focused is well-defined as the input focus. The behaviour is as expected most-of-the-time. 
+
+The https://bugs.openjdk.java.net/browse/JDK-8089311[not-working exceptions] are basically caused by the design accident on the collection views:
+
+* on clicking into a cell of another row, cell behaviour must terminate ongoing edits
+* it does so by invoking edit(null) on the view, thus effectively cancelling any edit
+* the editingProperty is set to false and the editing component is removed
+* at the moment of receiving a focusedLost, the cell is no longer editing 
 
 ==== Suggested Fix on Cell Level
 
-The pragmatic implementation above seems to be the obvious location to tweak the default behaviour with minimal intrusion (aka: changing of current behaviour/api):
+The pragmatic implementation on cell's focusedProperty seems to be the obvious location to tweak the default behaviour with minimal intrusion (aka: changing of current behaviour/api):
 
 * add minimal api to get hold of the edited value
 * replace the cancelEdit by a commit with the new value
