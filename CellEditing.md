@@ -1,1 +1,0 @@
-NOTE: draft of a comprehensive comment to [JDK-8089514 and related issues](https://bugs.openjdk.java.net/browse/JDK-8089514)

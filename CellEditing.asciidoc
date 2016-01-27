@@ -1,0 +1,47 @@
+NOTE: draft of a comprehensive comment to https://bugs.openjdk.java.net/browse/JDK-8089514[JDK-8089514 and related issues]
+
+== Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8113901[Cell and editing: edit not terminated on transfering focus]
+
+Created:: 2011-07-27 10:08
+Status:: resolved as wontfix
+
+Request for defaulting to commit-on-focusLost. Decided not to implement due to breaking api: there is no way to implement a commit in the general case, because the signature of the commit method is void commitEdit(value) - the value not being known when calling the method somewhere outside.  
+
+==== https://bugs.openjdk.java.net/browse/JDK-8089514[Commit on clicking outside of editing cell]
+
+Created:: 2011-12-13 23:41
+Status:: open
+
+The original request has two parts 
+
+** commit on clicking elsewhere
+** allow intercepting the commit (f.i. for validation)
+
+The default behaviour at that time was to cancel any edit (really? Now - release 8u60 - it's doing nothing). The suggested - custom - fix was listening to changes of the editing component's focusedProperty and commit on receiving a focusedLost. That fix stopped working reliably around Lombard (which version is it?). The discussion revolves around whether cancel or commit on "leaving" the editing cell would be the better default.
+
+Recently, Jonathan revisited this issue, trying to provide minimal additional api on the Cell level to allow for customizing commits in subclasses. 
+
+==== https://bugs.openjdk.java.net/browse/JDK-8089311[TableCell: commit on focus lost not possible in every case]
+
+Created:: 2014-01-08 15:28
+Status:: open
+
+The report is about unexpected behaviour in a custom implementation of commit-on-focusLost in a listener registered on the _editing component_ (aka: the textfield) - edit is committed as expected when clicking outside the table or into the same row or into the white space of the table (both trailing and empty cells below), but cancelled when clicking into another row.
+
+== Stumbling Blocks for a General Implementation
+
+==== API Design Accident
+
+The signature of the cell.commitEdit is unhelpful:
+[source,java]
+----
+public void commitEdit(T item) {
+  ... 
+} 
+----  
+
+Requiring the new value, it can't be called from anywhere except the concrete cell itself (even though the public scope suggests it's meant to be).
+
+
