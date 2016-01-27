@@ -154,3 +154,21 @@ super.focusedProperty().addListener(new InvalidationListener() {
 ----
 
 That's basically what Jonathan suggests (please correct me if I'm wrong). Given the two-role nature of the focused, I suspect that it doesn't make much of a difference.
+
+
+== Steps to a Solution 
+
+TBD ;-)
+
+==== Specify Requirements
+
+Just a reminder .. need concrete use-cases
+
+* configurable focusLost behaviour (per app, per table, per cell)
+* configurable hook for validation (reject and go back, reject and abort, ...)
+* consider scrolling the editable cell out off the viewport
+* ...
+
+==== Design API
+
+just a reminder ... 
