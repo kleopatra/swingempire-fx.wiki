@@ -62,4 +62,69 @@ super.focusedProperty().addListener(new InvalidationListener() {
 });
 ----
 
+==== Focused != Focused
 
+Cell.focusedProperty is sync'ed to some state of the collection view's Selection- and/or FocusModel. The actual state varies across view types, and is unspecified.
+
+F.i, in ListCell:
+
+[source, java]
+----
+private void updateFocus() {
+    int index = getIndex();
+    ListView<T> listView = getListView();
+    if (index == -1 || listView == null) return;
+    
+    FocusModel<T> fm = listView.getFocusModel();
+    if (fm == null) {
+        setFocused(false);
+        return;
+    }
+    
+    setFocused(fm.isFocused(index));
+}
+----
+
+Another variant in TableCell:
+
+[source, java]
+----
+private void updateFocus() {
+    final boolean isFocused = isFocused();
+    // JW: focused can only be true if in cellSelectionMode!
+    if (! isInCellSelectionMode()) {
+        if (isFocused) {
+            setFocused(false);
+        }
+        return;
+    }
+    ....
+}
+
+On the other hand, it _is_ the same as Node.focusedProperty: being so, I would expect it to have the input focus if true (in my experiments, it doesn't, ever). Stuffing two roles into one property feels like a certain path to desaster ... 
+
+==== Suggested Fix on Cell Level
+
+The pragmatic implementation above seems to be the obvious location to tweak the default behaviour with minimal intrusion (aka: changing of current behaviour/api):
+
+* add minimal api to get hold of the edited value
+* replace the cancelEdit by a commit with the new value
+
+[source,java]
+----
+super.focusedProperty().addListener(new InvalidationListener() {
+    @Override public void invalidated(Observable property) {
+        pseudoClassStateChanged(PSEUDO_CLASS_FOCUSED, isFocused()); // TODO is this necessary??
+        // The user has shifted focus, so we should try to commit the editing on this cell
+        if (!isFocused() && isEditing()) {
+            if (hasEditedValue()) {
+                commitEdit(getEditedValue());
+            } else { 
+                cancelEdit();
+            }
+        }
+    }
+});
+----
+
+That's basically what Jonathan suggests (please correct me if I'm wrong). The bummer: it won't help! The focusedProperty of the cell is rarely changed. It reflects the to focused in the collection view's FocusModel -  
