@@ -32,7 +32,7 @@ The report is about unexpected behaviour in a custom implementation of commit-on
 
 == Stumbling Blocks for a General Implementation
 
-==== API Design Accident
+==== API Design Accident on Cell
 
 The signature of the cell.commitEdit is unhelpful:
 [source,java]
@@ -103,6 +103,10 @@ private void updateFocus() {
 ----
 
 On the other hand, it _is_ the same as Node.focusedProperty: being so, I would expect it to have the input focus if true (in my experiments, it doesn't, ever). Stuffing two roles into one property feels like a certain path to desaster ... That get's virulent in the context of editing: as the actual value is rarely (never for some) called, any behaviour - be it cancelled or committed - implemented in a listener is likely to be unpredictable.
+
+==== API Design Accident on Collections Views
+
+TBD - see 
 
 ==== Suggested Fix on Cell Level
 
