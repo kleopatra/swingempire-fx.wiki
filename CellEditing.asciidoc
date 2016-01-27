@@ -100,8 +100,9 @@ private void updateFocus() {
     }
     ....
 }
+----
 
-On the other hand, it _is_ the same as Node.focusedProperty: being so, I would expect it to have the input focus if true (in my experiments, it doesn't, ever). Stuffing two roles into one property feels like a certain path to desaster ... 
+On the other hand, it _is_ the same as Node.focusedProperty: being so, I would expect it to have the input focus if true (in my experiments, it doesn't, ever). Stuffing two roles into one property feels like a certain path to desaster ... That get's virulent in the context of editing: as the actual value is rarely (never for some) called, any behaviour - be it cancelled or committed - implemented in a listener is likely to be unpredictable.
 
 ==== Suggested Fix on Cell Level
 
@@ -127,4 +128,4 @@ super.focusedProperty().addListener(new InvalidationListener() {
 });
 ----
 
-That's basically what Jonathan suggests (please correct me if I'm wrong). The bummer: it won't help! The focusedProperty of the cell is rarely changed. It reflects the to focused in the collection view's FocusModel -  
+That's basically what Jonathan suggests (please correct me if I'm wrong). Given the two-role nature of the focused, I suspect that it doesn't make much of a difference.
