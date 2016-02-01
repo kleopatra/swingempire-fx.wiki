@@ -1,0 +1,5 @@
+Musings, experiences around FX properties and binding
+
+https://github.com/kleopatra/swingempire-fx/wiki/List-Valued-Property-Woes[List-ValuedProperty Woes]
+
+https://github.com/kleopatra/swingempire-fx/wiki/Correlated-Properties[Correlated Properties]
