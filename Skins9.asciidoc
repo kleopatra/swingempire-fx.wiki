@@ -1,4 +1,4 @@
-= Changes Due to Pulling Skins into Public
+= Changes in Skins
 
 This is a kind-of log while moving my experiments to jdk9. As many of them involve alternatives/hacks deeper down controls-zoo - replacing Skins and/or Behaviors - I'm constantly stumbling into new pits (all my fault, doing dark magic in forbidden realms) 
 
@@ -46,4 +46,20 @@ TableColumnHeader getColumnHeaderFor(final TableColumnBase<?,?> col) {...}
 ----
 
 changed to package-private (TableColumnHeader itself is public). No way out except a complete re-implementation - didn't try, though, there might be some stumbling blocks on the way.
+
+== Cells
+
+=== TableView
+
+==== TableViewSkinBase
+
+Base has abstract package-private methods, thus making it impossible to extend. Filed https://bugs.openjdk.java.net/browse/JDK-8148573[Filed Issue JDK-8148573]
+
+==== Replace Behavior
+
+Behavior didn't make it into public. As a consequence, the constructor taking a Behavior was dropped, such there is no way to inject a custom one. We can go dirty and try to replace on concrete skins via reflection. Directly setting the field isn't working because it's final. 
+
+One idea was to grab the behavior of super, dispose to let it loose its listeners (namely the eventhandlers in InputMap) and ignore. Something like:
+
+
 
