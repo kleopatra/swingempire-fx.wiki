@@ -1,6 +1,6 @@
 # Welcome to the swingempire-fx wiki
 
-Random notes on themes around fx:
+== Random notes on themes around fx:
 
 https://github.com/kleopatra/swingempire-fx/wiki/Properties-and-Binding[Properties and Binding]
 
@@ -10,4 +10,6 @@ https://github.com/kleopatra/swingempire-fx/wiki/Controls[Notes on Controls]
 
 https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot![Spot the Blot!]
 
+== On the move to JDK 9
 
+https://github.com/kleopatra/swingempire-fx/wiki/Skins9[Skins and Behaviors]
