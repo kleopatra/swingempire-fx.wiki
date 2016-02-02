@@ -61,5 +61,5 @@ Behavior didn't make it into public. As a consequence, the constructor taking a 
 
 One idea was to grab the behavior of super, dispose to let it loose its listeners (namely the eventhandlers in InputMap) and ignore. Something like:
 
-
+NOTE: TBD: asked at SO - http://stackoverflow.com/q/35156039/203657 - explain here is well.
 
