@@ -53,7 +53,7 @@ changed to package-private (TableColumnHeader itself is public). No way out exce
 
 ==== TableViewSkinBase
 
-Base has abstract package-private methods, thus making it impossible to extend. Filed https://bugs.openjdk.java.net/browse/JDK-8148573[Filed Issue JDK-8148573]
+Base has abstract package-private methods, thus making it impossible to extend. Filed https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]
 
 ==== Replace Behavior
 
@@ -64,3 +64,9 @@ One idea was to grab the behavior of super, dispose to let it loose its listener
 NOTE: TBD: asked at SO - http://stackoverflow.com/q/35156039/203657 - explain here is well.
 
 The idea didn't work - the old mappings still seem to be active. Looks like a bug in InputMap http://stackoverflow.com/a/35178499/203657[which does not cleanup internals] on removing mappings.
+
+== VirtualContainerBase
+
+has package-private abstract methods which make is impossible to extend, similar to TableViewSkinBase, added comment to https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]
+
+Needs (at least protected) access to flow - otherwise it's quite useless for subclasses.
