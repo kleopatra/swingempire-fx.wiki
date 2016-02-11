@@ -106,7 +106,7 @@ On the other hand, it _is_ the same as Node.focusedProperty: being so, I would e
 
 ==== API Design Accident on Collections Views
 
-TBD - see http://forums.oracle.com/forums/thread.jspa?threadID=2262713&tstart=0[early outline - 2011! - at Oracle forums]
+NOTE: see http://forums.oracle.com/forums/thread.jspa?threadID=2262713&tstart=0[early outline - 2011! - at Oracle forums]
 
 In short:
 
@@ -114,6 +114,11 @@ In short:
 * the xxCellBehaviour is client code to the service
 * collection view's service api is too unspecific: allows either start or cancel, not commit
 * if client code wants to terminate edit, it has no option except trigger a cancel
+
+Visualized:
+image::http://www.flickr.com/photos/65941667@N02/6004789460/in/photostream#/[Collaborators in Editing]
+
+
 
 Without additional api on the collection views, it's most probably near-to impossible properly implement commit-on-focused-lost (whatever role "focused" plays).
 
