@@ -173,7 +173,7 @@ That's basically what Jonathan suggests (please correct me if I'm wrong). Given 
 |definite user gesture to start editing elsewhere
 |other cell (hot key, button)
 |implicit request to terminate ongoing edit, vetoable
-|view.edit(cellCoordinate) (unconditional) Implicit cell.cancel by editing cell in listener to editingCell property via updateEditing!
+|view.edit(cellCoordinate) Triggers cell.cancel by editing cell in listener to editingCell property, done in updateEditing!
 
 |navigate off editing cell, stay inside view
 |other cell? view?
