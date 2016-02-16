@@ -115,12 +115,9 @@ In short:
 * collection view's service api is too unspecific: allows either start or cancel, not commit
 * if client code wants to terminate edit, it has no option except trigger a cancel
 
-Visualized:
-image::http://www.flickr.com/photos/65941667@N02/6004789460/in/photostream#/[Collaborators in Editing]
+Visualized in http://www.flickr.com/photos/65941667@N02/6004789460/in/photostream#/[Collaborators in Editing]
 
-
-
-Without additional api on the collection views, it's most probably near-to impossible properly implement commit-on-focused-lost (whatever role "focused" plays).
+Without additional api on the collection views, it's most probably near-to impossible to properly implement commit-on-focused-lost (whatever role "focused" plays).
 
 
 ==== Focused of Editing Component
@@ -162,6 +159,63 @@ That's basically what Jonathan suggests (please correct me if I'm wrong). Given 
 
 
 == Steps to a Solution 
+
+==== Use-cases to Terminate an Edit
+
+|===
+|Description |Target |Required |Actual
+
+|definite user gesture to terminate
+|editing component
+|commit/cancel as per gesture
+|cell.commit/cancel
+
+|definite user gesture to start editing elsewhere
+|other cell (hot key, button)
+|implicit request to terminate ongoing edit, vetoable
+|view.edit(cellCoordinate) (unconditional) Implicit cell.cancel by editing cell in listener to editingCell property via updateEditing!
+
+|navigate off editing cell, stay inside view
+|other cell? view?
+|configurable terminate, default commit-on-terminate
+|view.edit(-1)
+
+|navigate off editing cell to outside of view
+|editing cell? view?
+|configurable terminate, default commit-on-terminate
+|nothing (keeps editing), custom focus listeners are hampered by interfering internals
+
+|scroll cell off visible area
+|virtual flow
+|configurable terminate, default commit-on-terminate
+|view.edit(-1)
+
+|resize column
+|?
+|configurable, default keep editing (if visibility isn't affected?)
+|?
+
+|hide/remove/insert column
+|?
+|configurable, default keep editing (if not editing column?)
+|?
+
+|insert/remove rows
+|?
+|configurable, default keep editing (if not editing row?)
+|view.edit(-1)
+
+|sort column
+|?
+|configurable, default?
+|?
+
+|resize view
+|?
+|configurable, default keep editing
+|?
+
+|===
 
 TBD ;-)
 
