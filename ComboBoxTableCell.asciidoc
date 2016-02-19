@@ -52,6 +52,28 @@ It includes:
 * listen to mouse events on the list that indicate a commit intention 
 * make sure the selection is adjusted on text changes
 
+==== KeyHandler
 
+A crucial requirement is to reliably react on esc/enter as the usual(?) keys for cancel/commit. Not entirely obvious (to me, at least) that the popup as an internal consumer comes into the way of normal interception (in an eventFilter). Below is a table of which keys are received by which handler on an editable combo, depending on whether the popup is visible or not. 
+
+[col=5, options= "header"]
+|====
+|Key / Showing |Filter:Pressed |Filter:Released |Handler:Pressed |Handler:Released
+
+|Enter / false
+|yes |yes |no |no
+
+|Esc / false
+|yes |yes |yes |yes
+
+|Enter / true  
+|no |yes |no |no
+
+|Esc / true
+|no |yes |no |yes
+
+|====
  
+Looks like a adding an eventFilter and looking for released meets the requirement always.
+
 
