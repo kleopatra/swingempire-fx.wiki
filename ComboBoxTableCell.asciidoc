@@ -1,0 +1,54 @@
+= ComboBoxTableCell
+
+NOTE: the problems (and solutions) are similar for all collection views
+
+== Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8138683[Must not commit on navigation in drop-down]
+
+Created:: 2015-10-01 13:48
+
+Status:: Resolved
+
+The issue was that navigating the popup by keyboard committed the new selection, making navigation impossible and thus useless for any interaction by keyboard. The technical problem was, that the edit was committed on value/selection change of the combo. The fix was to use the combo's showing property as commit trigger: commit on hiding. This is logically incorrect, because there is no strict correlation between the property change and a user's intention:
+
+* the popup might not be open during the edit, thus a commit is never triggered
+* the popup might be closed (f.i. by alt-arrow on Win) without commit intention, thus triggering an unwanted commit
+
+In fact, it introduced (? not entirely certain, didn't dig) more issues, f.i.:
+
+https://bugs.openjdk.java.net/browse/JDK-8150041[editable combo doesn't commit]
+
+https://bugs.openjdk.java.net/browse/JDK-8150042[throws NPE when clicking arrow] 
+
+https://bugs.openjdk.java.net/browse/JDK-8150046[incorrect behavior on esc/enter]
+
+== Stumbling Blocks
+
+Just as in ol' Swing, combo's high-level notification isn't fit for being used as a trigger in cell editing. At any time the equation holds:
+ 
+[source]
+----
+Action == Value == SelectedItem 
+----
+
+Navigation inside the popup changes the selectedItem which changes the value which fires the action. So we can't hook into any of this to trigger a cell commit.
+
+== Solution
+
+==== Basic Idea
+
+The idea is inspired by ol' Swing: Don't use high-level notification, instead hook into low-level events such that we effectively ignore the internal coupling. 
+
+==== Implementation
+
+It includes:
+
+* listen to keyStrokes on the combo and the list that indicate the cancel/commit intention of the current value
+* listen to mouse events on the list that indicate a commit intention 
+* make sure the selection is adjusted on text changes
+
+https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/cell/XComboBoxTableCell.java[XComboBoxTableCell] is a prototype that implements the basic idea.
+
+ 
+
