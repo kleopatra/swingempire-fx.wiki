@@ -17,7 +17,7 @@ The fix is to use the combo's showing property as commit trigger: commit on hidi
 * _no change_: the popup might not be open during the edit - the property is always false, thus a commit is never triggered
 * _change without commit-intention_: an open popup might be closed (f.i. by alt-arrow on Win) for other reasons, thus triggering an unwanted commit
 
-In fact, it introduced (? not entirely certain, didn't dig) more issues, f.i.:
+In fact, it might have introduced several new issues, f.i.:
 
 https://bugs.openjdk.java.net/browse/JDK-8150041[editable combo doesn't commit]
 
