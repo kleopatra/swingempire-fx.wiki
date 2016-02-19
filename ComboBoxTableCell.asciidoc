@@ -54,7 +54,7 @@ It includes:
 
 ==== KeyHandler
 
-A crucial requirement is to reliably react on esc/enter as the usual(?) keys for cancel/commit. Not entirely obvious (to me, at least) that the popup as an internal consumer comes into the way of normal interception (in an eventFilter). Below is a table of which keys are received by which handler on an editable combo, depending on whether the popup is visible or not. Having modified the textfield or not doesn't make a difference, nor does navigation in the open popup.
+A crucial requirement is to reliably react on esc/enter as the usual(?) keys for cancel/commit. Not entirely obvious (to me, at least) that the popup as an internal consumer comes into the way of normal interception (in an eventFilter). Below is a table of which keys are received by which handler on a stand-alone editable combo, depending on whether the popup is visible or not. Having modified the textfield or not doesn't make a difference, nor does navigation in the open popup.
 
 [col=5, options= "header"]
 |====
@@ -75,5 +75,7 @@ A crucial requirement is to reliably react on esc/enter as the usual(?) keys for
 |====
  
 Looks like a adding an eventFilter and looking for released meets the requirement always.
+
+NOTE: unrelated aside - Esc has no semantics other than closing the popup, text is committed on focusLost
 
 
