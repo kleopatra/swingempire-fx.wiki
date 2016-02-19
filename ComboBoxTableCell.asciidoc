@@ -10,10 +10,12 @@ Created:: 2015-10-01 13:48
 
 Status:: Resolved
 
-The issue was that navigating the popup by keyboard committed the new selection, making navigation impossible and thus useless for any interaction by keyboard. The technical problem was, that the edit was committed on value/selection change of the combo. The fix was to use the combo's showing property as commit trigger: commit on hiding. This is logically incorrect, because there is no strict correlation between the property change and a user's intention:
+The issue was that navigating the popup by keyboard committed the new selection, making navigation impossible and thus useless for any interaction by keyboard. The technical problem was that the edit was committed on value/selection change of the combo. 
 
-* the popup might not be open during the edit, thus a commit is never triggered
-* the popup might be closed (f.i. by alt-arrow on Win) without commit intention, thus triggering an unwanted commit
+The fix is to use the combo's showing property as commit trigger: commit on hiding. This would be correct only if there ware a strict correlation between the property _change_ and a user's intention. Use-cases where there's no correlation:
+
+* _no change_: the popup might not be open during the edit - the property is always false, thus a commit is never triggered
+* _change without commit-intention_: an open popup might be closed (f.i. by alt-arrow on Win) for other reasons, thus triggering an unwanted commit
 
 In fact, it introduced (? not entirely certain, didn't dig) more issues, f.i.:
 
