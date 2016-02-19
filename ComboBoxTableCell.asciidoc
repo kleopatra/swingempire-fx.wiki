@@ -83,3 +83,9 @@ NOTE: unrelated aside - Esc has no semantics other than closing the popup, text 
 When navigating the list, the combo's value is updated - independent of whether it the text had been modified or not. The other way round: starting with a selection, then modifying the text has no direct effect on the selection (only after the change is committed on the combo level). 
 
 A "natural" commit (on cell level) implementation is to commit the combo's value. As this is not yet updated, the text edit is effectively dismissed and the old selection committed. To overcome this obstacle, the prototye commits-on-textChange (on combo level). Doing so, clears the old selection and allows the "natural" cell commit to work both for hidden and visible popup. 
+
+==== Testing
+
+https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/demo/de/swingempire/fx/scene/control/cell/ComboCellIssuesContinued.java[rudimentary driver application], that has columns with core/x comboTableCell for comparison. No formal testing yet: need to manually walk through the bugs as noted in its api doc.
+
+TBD ;)
