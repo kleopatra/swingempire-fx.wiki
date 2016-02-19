@@ -44,13 +44,14 @@ The idea is inspired by ol' Swing: Don't use high-level notification, instead ho
 
 ==== Implementation
 
+https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/cell/XComboBoxTableCell.java[XComboBoxTableCell] is a prototype that implements the basic idea.
+
 It includes:
 
 * listen to keyStrokes on the combo and the list that indicate the cancel/commit intention of the current value
 * listen to mouse events on the list that indicate a commit intention 
 * make sure the selection is adjusted on text changes
 
-https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/cell/XComboBoxTableCell.java[XComboBoxTableCell] is a prototype that implements the basic idea.
 
  
 
