@@ -86,6 +86,6 @@ A "natural" commit (on cell level) implementation is to commit the combo's value
 
 ==== Testing
 
-https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/demo/de/swingempire/fx/scene/control/cell/ComboCellIssuesContinued.java[rudimentary driver application], that has columns with core/x comboTableCell for comparison. No formal testing yet: need to manually walk through the bugs as noted in its api doc.
+There's a https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/demo/de/swingempire/fx/scene/control/cell/ComboCellIssuesContinued.java[rudimentary driver application], that has columns with core/x comboTableCell for comparison. No formal testing yet: need to manually walk through the bugs as noted in its api doc.
 
 TBD ;)
