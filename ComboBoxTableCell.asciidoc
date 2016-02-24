@@ -89,3 +89,9 @@ A "natural" commit (on cell level) implementation is to commit the combo's value
 There's a https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/demo/de/swingempire/fx/scene/control/cell/ComboCellIssuesContinued.java[rudimentary driver application], that has columns with core/x comboTableCell for comparison. No formal testing yet: need to manually walk through the bugs as noted in its api doc.
 
 TBD ;)
+
+== Fix
+
+All https://bugs.openjdk.java.net/browse/JDK-8138683[bugs fixed]. The fix commits/cancels on Enter/Esc in a filter on the comboBox. For an editable combo, the text is converted into the value immediately before committing. No need to commit-on-typing (on the combo/textfield level) nor for a filter on the list. 
+
+What's missing is the mouse handler on the list: without, the cell edit is not committed on clicking into the popup.
