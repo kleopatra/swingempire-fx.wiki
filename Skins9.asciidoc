@@ -53,7 +53,9 @@ changed to package-private (TableColumnHeader itself is public). No way out exce
 
 ==== TableViewSkinBase
 
-Base has abstract package-private methods, thus making it impossible to extend. Filed https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]
+Base has abstract package-private methods, thus making it impossible to extend. Filed https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]. There's a patch attached to the issue, that has the methods removed altogether. Internal code accesses the tableColumn directly.
+
+Unclear (always was?): tableColumn mutable? Do we re-use cells in a row? 
 
 ==== Replace Behavior
 
@@ -69,4 +71,19 @@ The idea didn't work - the old mappings still seem to be active. Looks like a bu
 
 has package-private abstract methods which make is impossible to extend, similar to TableViewSkinBase, added comment to https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]
 
-Needs (at least protected) access to flow - otherwise it's quite useless for subclasses.
+Needs (at least protected) access to flow - otherwise it's quite useless for subclasses. It doesn't do much anyway, custom container implementations might start right from scratch.
+
+== VirtualFlow
+
+That's the working horse for all virtualized controls. Custom clients need access to more methods (which had been hidden in moving into public scope?). Some methods that turned up in copying ListViewSkin:
+
+[source, java]
+----
+    public T getLastVisibleCellWithinViewPort() {
+    public T getFirstVisibleCellWithinViewPort() {
+    public void reconfigureCells() {
+    public void rebuildCells() {
+    public void setCellDirty(int index) {
+----
+
+To find all, there should be an analysis of how core users (all collection view skins) need to talk to the flow: that's what custom users will need as well.
