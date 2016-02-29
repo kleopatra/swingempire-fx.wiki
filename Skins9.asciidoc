@@ -79,11 +79,27 @@ That's the working horse for all virtualized controls. Custom clients need acces
 
 [source, java]
 ----
-    public T getLastVisibleCellWithinViewPort() {
-    public T getFirstVisibleCellWithinViewPort() {
-    public void reconfigureCells() {
-    public void rebuildCells() {
-    public void setCellDirty(int index) {
+public T getLastVisibleCellWithinViewPort() {
+public T getFirstVisibleCellWithinViewPort() {
+public void reconfigureCells() {
+public void rebuildCells() {
+public void setCellDirty(int index) {
 ----
 
 To find all, there should be an analysis of how core users (all collection view skins) need to talk to the flow: that's what custom users will need as well.
+
+== ComboBoxPopupControl
+
+A while ago (when?) responsibility for the textField moved from the concrete combo-like skins moved up into this class which is reasonable. With the move to jdk9, some methods that are used/overridden in the concrete class were made package private:
+
+[source, java]
+----
+TextField getEditableInputNode() { // used in base itself, combo skin, picker skin
+void updateDisplayNode() { // overridden in combo skin, used in base itself, combo skin/picker skin
+void setTextFromTextFieldIntoComboBoxValue() { // used by base itself, not used in concrete classes
+void updateEditable() { // used in base itself, used in combo skin
+----
+
+The most critical is updateDisplayNode: using code in base can't get any extended functionality. Grabbing the editable node/updateEditable can be hacked reflectively.
+
+
