@@ -98,8 +98,12 @@ TextField getEditableInputNode() { // used in base itself, combo skin, picker sk
 void updateDisplayNode() { // overridden in combo skin, used in base itself, combo skin/picker skin
 void setTextFromTextFieldIntoComboBoxValue() { // used by base itself, not used in concrete classes
 void updateEditable() { // used in base itself, used in combo skin
+// in ComboBoxBaseSkin
+ComboBoxBaseBehavior getBehavior() { // must be implemented by concrete classes, used in createPopup!
 ----
 
-The most critical is updateDisplayNode: using code in base can't get any extended functionality. Grabbing the editable node/updateEditable can be hacked reflectively.
+The most critical is updateDisplayNode: using code in base can't get any extended functionality. That might blow in setTextFromTextFieldIntoComboBoxValue. 
+
+Grabbing the editable node/updateEditable can be hacked reflectively.
 
 
