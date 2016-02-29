@@ -94,15 +94,18 @@ A while ago (when?) responsibility for the textField moved from the concrete com
 
 [source, java]
 ----
-TextField getEditableInputNode() { // used in base itself, combo skin, picker skin
-void updateDisplayNode() { // overridden in combo skin, used in base itself, combo skin/picker skin
-void setTextFromTextFieldIntoComboBoxValue() { // used by base itself, not used in concrete classes
-void updateEditable() { // used in base itself, used in combo skin
 // in ComboBoxBaseSkin
 ComboBoxBaseBehavior getBehavior() { // must be implemented by concrete classes, used in createPopup!
+// in ComboBoxPopupControl
+void updateDisplayNode() { // overridden in combo skin, used in base itself, combo skin/picker skin
+void updateEditable() { // used in base itself, used in combo skin
+TextField getEditableInputNode() { // used in base itself, combo skin, picker skin
+void setTextFromTextFieldIntoComboBoxValue() { // used by base itself, not used in concrete classes
 ----
 
-The most critical is updateDisplayNode: using code in base can't get any extended functionality. That might blow in setTextFromTextFieldIntoComboBoxValue. 
+The most critical is getBehavior() in ComboBoxBaseSkin which by default returns a null: it's used to configure the popupControl with the behavior's autoHide handler (could be hackily overridden) and inside a mouseListener (cannot be helped) - both will throw NPE in custom skins. 
+
+The next critical is updateDisplayNode: using code in base can't get any extended functionality. That might blow in setTextFromTextFieldIntoComboBoxValue. 
 
 Grabbing the editable node/updateEditable can be hacked reflectively.
 
