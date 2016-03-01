@@ -103,7 +103,7 @@ TextField getEditableInputNode() { // used in base itself, combo skin, picker sk
 void setTextFromTextFieldIntoComboBoxValue() { // used by base itself, not used in concrete classes
 ----
 
-The most critical is getBehavior() in ComboBoxBaseSkin which by default returns a null: it's used to configure the popupControl with the behavior's autoHide handler (could be hackily overridden) and inside a mouseListener (cannot be helped) - both will throw NPE in custom skins. 
+The most critical is getBehavior() in ComboBoxBaseSkin which by default returns a null: it's used to configure the popupControl with the behavior's autoHide handler (could be hackily overridden) and inside a mouseListener (cannot be helped) - both will https://bugs.openjdk.java.net/browse/JDK-8150951[throw NPE in custom skins].
 
 The next critical is updateDisplayNode: using code in base can't get any extended functionality. That might blow in setTextFromTextFieldIntoComboBoxValue. 
 
