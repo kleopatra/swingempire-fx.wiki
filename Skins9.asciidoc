@@ -67,6 +67,32 @@ NOTE: TBD: asked at SO - http://stackoverflow.com/q/35156039/203657 - explain he
 
 The idea didn't work - the old mappings still seem to be active. Looks like a bug in InputMap http://stackoverflow.com/a/35178499/203657[which does not cleanup internals] on removing mappings.
 
+==== TableRowSkinBase
+
+Can't extend due to abstract package-private methods
+
+[source, java]
+----
+abstract ObjectProperty<Node> graphicProperty(); // in patch
+abstract R getCell(TableColumnBase tc); // not in patch
+// others but not (yet?) needed
+----
+
+partly (?) handled in https://bugs.openjdk.java.net/browse/JDK-8148573[patch to JDK-8148573]
+
+Access to graphicProperty needed for extended layout of rows (inject custom graphics besides the handle, or if there is no handle), see DefaultTreeTableRow.
+
+Access to cell (or cellsMap) needed for extended event dispatch (experimenting, though), see classes in xx.et
+
+==== LabeledSkinBase
+
+Can't override methods that are needed for layout in extended TreeTableRowSkin
+
+[source, java]
+----
+double xxLabelPadding(); // xx = left/right/bottom/top
+----
+
 == VirtualContainerBase
 
 has package-private abstract methods which make is impossible to extend, similar to TableViewSkinBase, added comment to https://bugs.openjdk.java.net/browse/JDK-8148573[Issue JDK-8148573]
