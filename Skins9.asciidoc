@@ -75,6 +75,11 @@ Can't extend due to abstract package-private methods
 ----
 abstract ObjectProperty<Node> graphicProperty(); // in patch
 abstract R getCell(TableColumnBase tc); // not in patch
+// indentation-related methods needed for overrides
+// in custom row layout
+int getIndentationLevel(Control) {
+double getIndentationPerLevel() {
+boolean isIndentationRequired() {
 // others but not (yet?) needed
 ----
 
@@ -82,7 +87,17 @@ partly (?) handled in https://bugs.openjdk.java.net/browse/JDK-8148573[patch to 
 
 Access to graphicProperty needed for extended layout of rows (inject custom graphics besides the handle, or if there is no handle), see DefaultTreeTableRow.
 
-Access to cell (or cellsMap) needed for extended event dispatch (experimenting, though), see classes in xx.et
+==== TableRowSkin
+
+Need access to package-private methods/fields (partly defined in TableRowSkinBase)
+
+[source, java]
+----
+WeakHashMap<TableColumnBase, Reference<R>> cellsMap;
+final List<R> cells = new ArrayList<>();
+---- 
+
+Access to cell (or cellsMap) needed for extended event dispatch (experimenting, though), see classes in xx.et. Also in classes that manipulate the row layout (see TableSkinTest).
 
 ==== LabeledSkinBase
 
