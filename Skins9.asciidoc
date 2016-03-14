@@ -150,4 +150,59 @@ The next critical is updateDisplayNode: using code in base can't get any extende
 
 Grabbing the editable node/updateEditable can be hacked reflectively.
 
+== ChangeListener on Properties of Skinnable
 
+The old pattern was:
+
+[source, java]
+----
+// registering
+registerChangeListener(property, "SOME_KEY");
+// central handling method
+
+protetcted void handleControlPropertyChanged(String key) {
+     if ("SOME_KEY".quals(key)) {
+         // do stuff
+     }
+}
+----
+
+With that pattern, subclasses could enhance super in any way they needed by overriding the central control method: 
+
+[upperalpha]
+. replace completely: pre-pend and return
+. enhance before: pre-pend and call super
+. enhance after: call super and post-pend
+
+[source, java]
+----
+@Override
+protected void handleControlPropertyChanged(propertyKey) {
+   if (propertyKey.equals(myPropertyKey)) {
+       // A. replace 
+       doMyStuff();
+       return;
+
+       // B. pre-pend
+       doMyStuff();
+       super.handle...(..);
+
+       // C. post-pend
+       super.handle ...(..);
+       doMyStuff(); 
+----
+
+The new pattern decentralizes the handlers by individual consumers:
+
+[source, java]
+----
+// registration
+registerChangeListener(property, e -> doStuff());
+
+// decentralized handler method
+private void doStuff() {
+    // ...
+}
+----
+
+With that pattern, subclasses can implement requirement _C_ above (by registering their own consumer). Once the https://bugs.openjdk.java.net/browse/JDK-8151617[pending bug] will be fixed, _A_ will be possible (by removing all listeners installed by super). Which leaves _B_ to be solved.
