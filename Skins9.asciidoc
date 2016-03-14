@@ -152,7 +152,7 @@ Grabbing the editable node/updateEditable can be hacked reflectively.
 
 == ChangeListener on Properties of Skinnable
 
-The old pattern was:
+=== FX-8 Pattern
 
 [source, java]
 ----
@@ -192,7 +192,9 @@ protected void handleControlPropertyChanged(propertyKey) {
        doMyStuff(); 
 ----
 
-The new pattern decentralizes the handlers by individual consumers:
+=== FX-9 Pattern
+
+The new pattern decentralizes the handler into individual consumers:
 
 [source, java]
 ----
@@ -209,7 +211,6 @@ With that pattern, subclasses can only partly implement the requirements:
 
 [source, java]
 ----
-
 A: replace
 unregisterChangeListeners(property);
 registerChangeListener(property, e -> doMyStuff());
@@ -222,3 +223,18 @@ registerChangeListener(property, e -> doMyStuff());
 ----
 
 Right now (as of 9-ea-107) only _C_ is possible, _A_ requires the https://bugs.openjdk.java.net/browse/JDK-8151617[pending bug] fixed. Beware: the strategies for pre/post-pend are whacky - they depend on the assumption that listeners are served first-registered/first-notified, that's nowhere specified so strictly speaking an implementation detail!
+
+=== LambdaMultipleChangeListenerHandler
+
+Private class that manages the changeListeners for SkinBase and siblings. Not exposed (good!), SkinBase has/will have methods to register/unregister and dispose of the manager. 
+
+It's used internally by siblings - that is classes that don't extend SkinBase but have notion of Skin in them, though:
+
+* MenuItemContainer: hidden api in com.sun.xx
+* TabHeaderSkin: package-private class in TabPaneSkin
+* TableColumnHeader: public extendable class
+
+The last should have api to register/unregister changeListeners and dispose the handler. 
+
+ 
+
