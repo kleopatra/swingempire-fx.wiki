@@ -205,4 +205,20 @@ private void doStuff() {
 }
 ----
 
-With that pattern, subclasses can implement requirement _C_ above (by registering their own consumer). Once the https://bugs.openjdk.java.net/browse/JDK-8151617[pending bug] will be fixed, _A_ will be possible (by removing all listeners installed by super). Which leaves _B_ to be solved.
+With that pattern, subclasses can only partly implement the requirements:
+
+[source, java]
+----
+
+A: replace
+unregisterChangeListeners(property);
+registerChangeListener(property, e -> doMyStuff());
+
+B: pre-pend
+??
+
+C: post-pend
+registerChangeListener(property, e -> doMyStuff());
+----
+
+Right now (as of 9-ea-107) only _C_ is possible, _A_ requires the https://bugs.openjdk.java.net/browse/JDK-8151617[pending bug] fixed. Beware: the strategies for pre/post-pend are whacky - they depend on the assumption that listeners are served first-registered/first-notified, that's nowhere specified so strictly speaking an implementation detail!
