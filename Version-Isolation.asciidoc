@@ -17,4 +17,4 @@ fx.skin // version agnostic, inherits from patch
        fx.skin.patch9
 ----
 
-All version-dependent dirtiness resides in the patch8/9 layer, nothing above is allowed to have any references to any internal api nor to the new skin classes. The upper patch packages are identical, except for talking to either patch8 or patch9. At compile time, either java8 or java9 is in the build path. 
+All version-dependent dirtiness resides in the patch8/9 layer, nothing above is allowed to have any references to any _changed_ internal api nor to the new skin classes. (Note that they may still contain - for now - references to hidden api, as long as it didn't change! Turned out to be too much to remove them all right from the start) The upper patch packages are identical, except for talking to either patch8 or patch9. At compile time, either java8 or java9 is in the build path. 
