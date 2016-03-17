@@ -1,0 +1,20 @@
+= Insulating Version Specifics
+
+One big change between fx-8 and fx-9 is the outing of Skins into public realm. Basically a good move: now they are extendable without going dirty. Well, not really - Behavior was left behind and with it the new InputMap. So it's either writing them from scratch (and along with them concrete Skins if we want to enhance behavior), or going dirty again ... but in a different way than for fx-8.
+
+Currently there are two separated branches in my rep: master (fx-8) and master9 (fx-9). They diverge nearly dayly, hard to keep up. Trying to factor out the version dependencies.
+
+== Compatibilty Layer: Packages
+
+[source]
+----
+fx.skin // version agnostic, inherits from patch
+    ---------- java8
+    fx.skin.patch 
+       fx.skin.patch8 
+    ---------- java9
+    fx.skin.patch
+       fx.skin.patch9
+----
+
+All version-dependent dirtiness resides in the patch8/9 layer, nothing above is allowed to have any references to any internal api nor to the new skin classes. The upper patch packages are identical, except for talking to either patch8 or patch9. At compile time, either java8 or java9 is in the build path. 
