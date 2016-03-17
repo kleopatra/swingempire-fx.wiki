@@ -13,3 +13,5 @@ https://github.com/kleopatra/swingempire-fx/wiki/Spot-the-Blot![Spot the Blot!]
 == On the move to JDK 9
 
 https://github.com/kleopatra/swingempire-fx/wiki/Skins9[Skins and Behaviors]
+
+https://github.com/kleopatra/swingempire-fx/wiki/Version-Isolation[Insulating Version Dependencies]
