@@ -18,3 +18,43 @@ fx.skin // version agnostic, inherits from patch
 ----
 
 All version-dependent dirtiness resides in the patch8/9 layer, nothing above is allowed to have any references to any _changed_ internal api nor to the new skin classes. (Note that they may still contain - for now - references to hidden api, as long as it didn't change! Turned out to be too much to remove them all right from the start) The upper patch packages are identical, except for talking to either patch8 or patch9. At compile time, either java8 or java9 is in the build path. 
+
+It's a (viable? not sure) possibility for custom skins/behaviors that directly extend VirtualContainerBase or BehaviorBase. It's not possible for custom extensions higher up in deep inheritance trees, f.i. ComboBoxXX/TableViewXX.   
+
+== Behaviors
+
+=== BehaviorBase
+
+Biggest obstacle against extracting version specifics is the changed constructor:
+
+[source, java]
+----
+// fx-8
+public BehaviorBase(C control, List<KeyBinding> bindings) {
+...
+}
+
+// fx-9
+public BehaviorBase(C control) {
+...
+}
+----
+
+The old style requires the bindings as a parameter. The implementation makes it a bummer: the given list is internally passed into an unmodifiable (or empty) collection which is kept in a final field. No way to hook into, however dirty we are prepared to go. 
+
+==== FX-9 - Strange Factory Pattern in Base
+
+http://mail.openjdk.java.net/pipermail/openjfx-dev/2016-March/018842.html[see details]
+
+==== FX-8 Unmodifiable KeyBindings
+
+Constructor requires a list of keyBinding:
+
+[source, java]
+----
+public BehaviorBase(final C control, final List<KeyBinding> keyBindings) {
+     this.control = control;
+     this.keyBindings = keyBindings == null ? Collections.emptyList()
+                : Collections.unmodifiableList(new ArrayList<>(keyBindings));
+
+----
