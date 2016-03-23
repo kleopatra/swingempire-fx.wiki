@@ -2,6 +2,22 @@ NOTE: this is an abandoned draft ... the initial trigger was a bug (that's fixed
 
 = Commit Text Edits
 
+== Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8136838[ComboBox, DatePicker: value not committed]
+
+Created:: 2015-09-21 18:14
+Status:: fixed and backported
+
+All text-like input controls (that is editable combo, picker, spinner) should commit an edited value on focusLost. 
+
+==== Editable Combo: update value too late on focusLost[https://bugs.openjdk.java.net/browse/JDK-8151129]
+
+Created:: 2016-03-03 10:05
+Status:: open
+
+Listeners to the focusedProperty are notified before the edited text is committed. That's inconsistent with the behavior of a TextField which has a TextFormatter attached: in this case the formatter's value is already updated at the time of being notified.
+
 == Definition
 
 After a user edited a textual input they indicate the termination of the edit by one of various gestures
@@ -28,4 +44,9 @@ Since 8u40, JavaFx has a TextFormatter. The formatter has a value property that 
 * control looses focus
 * field.setText is called programmatically (this is only documented in the private class TextProperty in TextInputControl, strictly speaking it's unspecified!)
 
+The TextFormatter guarantees to update its value on focusLost. It's updated "early enough" such that listeners to the focusedProperty can rely on the value being updated and in sync with the text. This expected behavior is technically achieved by having the TextInputControl itself listening to the focusedProperty and committing any pending edits. On the other hand, the text-like input controls have their skins listening and committing: in typical use-cases, the listener in the skin is registered after listeners installed by application code. As a consequence, the value is not yet updated.
 
+To make the behavior consistent across text/like input controls, options include
+
+- some type of hook into the listener chain such that skins can register listeners at the start (improbable, would require deep changes in the Observable/Property realm
+- let the text-like controls install a focus listener themselves, just as a plain TextInput control does. 
