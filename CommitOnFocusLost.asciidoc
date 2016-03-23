@@ -1,4 +1,4 @@
-NOTE: this is an abandoned draft ... the initial trigger was a bug (that's fixed) in committing, further intention was to explore extended usage of TextFormatter
+NOTE: this is a half-hearted draft ... the initial trigger was a https://bugs.openjdk.java.net/browse/JDK-8136838[bug (that's fixed)] in committing, further intention was to http://stackoverflow.com/q/32620739/203657[explore extended usage of TextFormatter]
 
 = Commit Text Edits
 
