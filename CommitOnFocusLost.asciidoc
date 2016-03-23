@@ -11,7 +11,7 @@ Status:: fixed and backported
 
 All text-like input controls (that is editable combo, picker, spinner) should commit an edited value on focusLost. 
 
-==== Editable Combo: update value too late on focusLost[https://bugs.openjdk.java.net/browse/JDK-8151129]
+==== https://bugs.openjdk.java.net/browse/JDK-8151129[Editable Combo: update value too late on focusLost]
 
 Created:: 2016-03-03 10:05
 Status:: open
@@ -50,3 +50,20 @@ To make the behavior consistent across text/like input controls, options include
 
 - some type of hook into the listener chain such that skins can register listeners at the start (improbable, would require deep changes in the Observable/Property realm
 - let the text-like controls install a focus listener themselves, just as a plain TextInput control does. 
+
+As its simplest, that would be something like (TBD: use converter!)
+[source, java]
+----
+ComboBox<String> comboBox = new ComboBox<String>(items) {
+    {
+        focusedProperty().addListener((src, ov, nv) -> {
+            if (!nv && isEditable()) {
+                setValue(getEditor().getText());
+            }
+        });
+    }
+    
+};
+----
+
+A deeper solution might be to add commit/cancel semantics plus TextFormatter support to all text-like controls. Support of the latter competes with the already available support of StringConverter, both must be merged.
