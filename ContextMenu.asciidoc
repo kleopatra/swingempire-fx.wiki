@@ -1,0 +1,49 @@
+= ContextMenu with Accelerators
+
+== The Problem
+
+The naive coding approach:
+
+[source, java]
+----
+// create and configure menu
+ContextMenu c = new ContentMenu();
+c.getItems().addAll(itemsWithAccelerators);
+// install on a control
+control.setContextMenu(c);
+
+----
+
+Run, press the accelerator and see a menuItem's onAction handler triggered, just as expected.
+
+[source, java]
+----
+// create and configure as above ...
+// set eventhandler 
+node.setOnContextMenuRequested(e -> c.show(node, x, y));
+----
+
+Again, press the accelerator and see .. nothing happen. The technical reason is well explained in https://bugs.openjdk.java.net/browse/JDK-8094409[JDK-8094409] - accelerators are a Scene-level concept and must be registered with the Scene, once it is known. 
+
+Controls or other contextMenu-aware collaborators (like TableColumn, Tab) do so behind the scenes. As long as there is no 
+
+[source, java]
+----
+node.setContextMenu(c)
+----
+
+developers need to take over that registration themselves. The fix of JDK-8094409 is a helper class ControlAcceleratorSupport that takes over:
+
+[source, java]
+----
+ControlAcceleratorSupport.addAcceleratorToScene(c.getItems(), node);
+----
+
+Unfortunately, it resides in the internal package com.sun.javafx.scene.control (and will remain there https://bugs.openjdk.java.net/browse/JDK-8166832[for the release of fx9]) thus can't be used in constrained production contexts.
+
+
+== The Solution Revisited
+
+On the other hand: 
+
+
