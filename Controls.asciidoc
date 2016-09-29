@@ -13,3 +13,5 @@ https://github.com/kleopatra/swingempire-fx/wiki/ComboBoxTableCell[ComboBoxTable
 == Miscellaneous Controls
 
 https://github.com/kleopatra/swingempire-fx/wiki/CommitOnFocusLost[Commit edits]
+
+https://github.com/kleopatra/swingempire-fx/wiki/ContextMenu[ContextMenu]
