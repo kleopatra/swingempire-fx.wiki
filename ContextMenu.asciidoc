@@ -62,8 +62,8 @@ ControlAcceleratorSupport.addAcceleratorToScene(c.getItems(), node);
 
 To me, option 2 looks much better - sparing me some implementation details - so why choose option 3? Quoting the analysis (excerpting and bulleting the contra arguments)
 
+.Option 2: We could add additional API into ContextMenu such that the anchor node is passed in to the constructor
 ____
-Option 2: We could add additional API into ContextMenu such that the anchor node is passed in to the constructor
 . Of course, we can't get rid of the old constructors, so the best we can do is log an error when menu items with accelerators are given to a ContextMenu that does not have the anchor set. 
 . If we go down this path we should also consider duplicating the ContextMenu show methods to include versions without the anchor node in the argument list. This clearly leads to duplicated and confusing API....
 ____
