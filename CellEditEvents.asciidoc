@@ -30,7 +30,7 @@ Looking into the source code, there seems to be another important responsibility
 
 == Tested (Mis-)Behaviour
 
-looking at state of editEvents received by added eventHandlers, others explicitly noted
+Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/CellTest.java[test results], table content is state of editEvents received by added eventHandlers, others explicitly noted
 
 |===
 |Transition |List |Table |Tree
