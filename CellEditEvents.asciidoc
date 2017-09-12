@@ -8,4 +8,77 @@ The theme here is distribution of responsibility between (virtualized) Control, 
 * class javadoc of http://download.java.net/java/jdk9/jfxdocs/javafx/scene/control/Cell.html[Cell] mentions the overall usage of start/commit/cancel, emphasizing the need to always call super in custom overrides
 * method javadoc of http://download.java.net/java/jdk9/jfxdocs/javafx/scene/control/Cell.html#commitEdit-T-[commitEdit] describes part of what the commit implementation does ( 1. fire the event to trigger the handler to write the edited value back to the data 2. begin (?) transition from editing to not-editing state), no such detail in the other two transition methods
 
+Looking into the source code, there seems to be another important responsibility for cell methods, that is change the editing state of the virtualized control via its edit(location) method.
+
 == Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187226[ListView: EditEvent on cancel has incorrect index]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187229[TableView: NPE on access of event state on cancel]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187307[ListView: receives editCancel event when edit is committed]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187309[TreeCell: must not interfere with custom commitHandler]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187314[TableViewCell: must show backing data always]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187432[ListView: EditEvent on start has incorrect index]
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187473[TreeView: must have default editCommit handler]
+
+
+
+== Tested (Mis-)Behaviour
+
+looking at state of editEvents received by added eventHandlers, others explicitly noted
+
+|===
+|Transition |List |Table |Tree
+
+|startOnControl
+|okay
+|okay
+|okay
+
+|startOnCell
+|index -1
+|null tablePosition, control editLocation not updated
+|control editLocation not updated
+
+|cancelOnControl
+|index -1
+|null tablePosition
+|okay
+
+|cancelOnCell
+|okay
+|okay
+|okay
+
+|commitOnCell
+|2 events (commit + cancel)
+|okay
+|okay
+
+|changeEditOnControl top-down
+|cancel with startIndex
+|cancel with start position
+|okay
+
+|changeEditOnControl bottom-up
+|cancel with startIndex
+|cancel with start position
+|okay
+
+|default handler on control
+|commit
+|commit
+|none
+
+|touch data in commitEdit
+|no
+|no
+|yes
+
+
+ 
