@@ -103,8 +103,8 @@ list.edit(getIndex());
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307 ListView: receives editCancel event when edit is committed]
 
-This issue is directly observable for ListView, but virulent for TableView <<Note Table, [**]>> and TreeView <<Note Tree, [***]>> as well. 
-The reason is that the skin rude cancels edits when receiving any change notification from the underlying items/list. That was introduced as fix to data corruption on re-use of cells. 
+This issue is directly observable for ListView, but virulent for <<Note Table, TableView>> and <<Note Tree, Tree>> as well. 
+The reason is that the skin rudely cancels edits when receiving any change notification from the underlying items/list. That was introduced as fix to data corruption on re-use of cells. 
 
 A freaky (I hate flags ...) hack-around is to surround the commit notification by a ignoreCancel flag to indicate that the next cancelEdit should be ignored.
 
