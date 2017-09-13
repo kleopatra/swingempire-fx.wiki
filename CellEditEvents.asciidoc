@@ -10,6 +10,64 @@ The theme here is distribution of responsibility between (virtualized) Control, 
 
 Looking into the source code, there seems to be another important responsibility for cell methods, that is change the editing state of the virtualized control via its edit(location) method.
 
+== Tested (Mis-)Behaviour
+
+Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/CellTest.java[test results], table content is state of editEvents received by added eventHandlers, others explicitly noted
+
+|===
+|Transition |List |Table |Tree
+
+|startOnControl
+|okay
+|okay
+|okay
+
+|startOnCell
+|https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432:] index -1
+|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+
+https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition 
+|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+
+
+|cancelOnControl
+|https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226:] index -1
+|https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition
+|okay
+
+|cancelOnCell
+|okay
+|okay
+|okay
+
+|commitOnCell
+|https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307:] 2 events (commit + cancel)
+|2 events (commit + cancel) <<Note Table, [*]>>
+|2 events (commit + cancel) <<Note Tree, [**]>>
+
+|changeEditOnControl top-down
+|cancel with startIndex
+|cancel with start position
+|okay
+
+|changeEditOnControl bottom-up
+|cancel with startIndex
+|cancel with start position
+|okay
+
+|default handler on control
+|commit
+|commit
+|https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473:] none
+
+|sets data in commitEdit
+|no
+|no
+|https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309:] yes
+
+|===
+
+
 == Reported Issues
 
 Basically, there are three groups of common issues: 
@@ -70,71 +128,33 @@ if (ignoreCancel) return;
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474 TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
 
+Looks like a simple oversight in Tree/Table cell .. can be fixed by .. adding the update. On the other: it might as well be an error introduced from incomplete editing spec. So whoever implemented the code, wasn't quite certain of what the cell should or should not do. 
+
 === Miscellaneous
-==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
+==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
+
+These two are unique to TreeCell/-View with the latter being a consequence of the former: because of the missing default handler the cell felt obliged to jump in and update the data itself. Again, incomplete/unclear specification might be the underlying trigger. 
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187314[JDK-8187314 TableViewCell: must show backing data always]
 
+This seems to be unique (checked ListView which is okay, not checked for TreeView) to TableCell, even though code that produces the misbehaviour is similar in all cells:
 
+[source, java]
+----
+// in commitEdit(newValue)
+// Inform the TableView of the edit being ready to be committed.
+CellEditEvent editEvent = new CellEditEvent(
+    table,
+    table.getEditingCell(),
+    TableColumn.editCommitEvent(),
+    newValue
+);
+Event.fireEvent(getTableColumn(), editEvent);
+..
+updateItem(newValue, false); // <- wrong value if handler rejected commit
+----
 
-
-== Tested (Mis-)Behaviour
-
-Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/CellTest.java[test results], table content is state of editEvents received by added eventHandlers, others explicitly noted
-
-|===
-|Transition |List |Table |Tree
-
-|startOnControl
-|okay
-|okay
-|okay
-
-|startOnCell
-|https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432:] index -1
-|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
-
-https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition 
-|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
-
-
-|cancelOnControl
-|https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226:] index -1
-|https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition
-|okay
-
-|cancelOnCell
-|okay
-|okay
-|okay
-
-|commitOnCell
-|https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307:] 2 events (commit + cancel)
-|2 events (commit + cancel) <<Note Table, [*]>>
-|2 events (commit + cancel) <<Note Tree, [**]>>
-
-|changeEditOnControl top-down
-|cancel with startIndex
-|cancel with start position
-|okay
-
-|changeEditOnControl bottom-up
-|cancel with startIndex
-|cancel with start position
-|okay
-
-|default handler on control
-|commit
-|commit
-|https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473:] none
-
-|sets data in commitEdit
-|no
-|no
-|https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309:] yes
-
-|===
 
 ==== Note Table 
 
