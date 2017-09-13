@@ -12,21 +12,72 @@ Looking into the source code, there seems to be another important responsibility
 
 == Reported Issues
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226 ListView: EditEvent on cancel has incorrect index]
+Basically, there are three groups of common issues: 
 
+=== Incorrect edit location on editXXEvent
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226 ListView: EditEvent on cancel has incorrect index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432 ListView: EditEvent on start has incorrect index]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229 TableView: NPE on access of event state on cancel]
+
+The reason is code like:
+
+[source, java]
+----
+list.fireEvent(new ListView.EditEvent<T>(list,
+    ListView.<T>editStartEvent(),
+    null,
+    list.getEditingIndex())); // <--- this is incorrect, editingIndex is -1
+list.edit(getIndex());
+----
+
+Simple fix seems to always use the cell's index when firing an editEvent:
+[source, java]
+----
+list.fireEvent(new ListView.EditEvent<T>(list,
+    ListView.<T>editStartEvent(),
+    null,
+    getIndex()); // <--- this is correct, use cell index
+list.edit(getIndex());
+----
+
+=== Incorrect editCancelEvent on commitEdit
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307 ListView: receives editCancel event when edit is committed]
 
+This issue is directly observable for ListView, but virulent for TableView <<Note Table, [*]>> and TreeView <<Note Tree, [**]>> as well. 
+The reason is that the skin rude cancels edits when receiving any change notification from the underlying items/list. That was introduced as fix to data corruption on re-use of cells. 
+
+A freaky (I hate flags ...) hack-around is to surround the commit notification by a ignoreCancel flag to indicate that the next cancelEdit should be ignored.
+
+[source, java]
+----
+// in commitEdit
+ignoreCancel = true;
+// Inform the ListView of the edit being ready to be committed.
+list.fireEvent(new ListView.EditEvent<T>(list,
+        ListView.<T>editCommitEvent(),
+        newValue,
+        getIndex()));
+ignoreCancel = false;
+
+// in cancelEdit
+if (ignoreCancel) return;
+...
+----
+
+=== Edit Location on control not updated
+
+==== https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474 TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
+
+=== Miscellaneous
 ==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
+==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187314[JDK-8187314 TableViewCell: must show backing data always]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432 ListView: EditEvent on start has incorrect index]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474 TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
 
 == Tested (Mis-)Behaviour
 
