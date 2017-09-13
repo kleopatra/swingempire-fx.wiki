@@ -103,7 +103,7 @@ list.edit(getIndex());
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307 ListView: receives editCancel event when edit is committed]
 
-This issue is directly observable for ListView, but virulent for TableView <<Note Table, [*]>> and TreeView <<Note Tree, [**]>> as well. 
+This issue is directly observable for ListView, but virulent for TableView <<Note Table, [**]>> and TreeView <<Note Tree, [***]>> as well. 
 The reason is that the skin rude cancels edits when receiving any change notification from the underlying items/list. That was introduced as fix to data corruption on re-use of cells. 
 
 A freaky (I hate flags ...) hack-around is to surround the commit notification by a ignoreCancel flag to indicate that the next cancelEdit should be ignored.
@@ -123,6 +123,15 @@ ignoreCancel = false;
 if (ignoreCancel) return;
 ...
 ----
+
+==== Note Table 
+
+The misbehaviour of TableCell is often hidden due to its special content handling: it expects a ObservableValue as cell content and the default commit handler updates that value if it is writable. That update is seen by observers of the items list only if the list has an extractor on that column. If that happens, the skin jumps in and cancels the edit during a commit.
+
+==== Note Tree
+
+The misbehaviour of TreeCell is hidden by a combination of two bugs: a) TreeView has no default commitHandler and b) TreeCell incorrectly updates the value of the editingItem. If both are fixed, the skin sees the updated item value and cancels the edit during a commit.
+ 
 
 === Edit Location on control not updated
 
@@ -156,11 +165,3 @@ updateItem(newValue, false); // <- wrong value if handler rejected commit
 ----
 
 
-==== Note Table 
-
-The misbehaviour of TableCell is often hidden due to its special content handling: it expects a ObservableValue as cell content and the default commit handler updates that value if it is writable. That update is seen by observers of the items list only if the list has an extractor on that column. If that happens, the skin jumps in and cancels the edit during a commit.
-
-==== Note Tree
-
-The misbehaviour of TreeCell is hidden by a combination of two bugs: a) TreeView has no default commitHandler and b) TreeCell incorrectly updates the value of the editingItem. If both are fixed, the skin sees the updated item value and cancels the edit during a commit.
- 
