@@ -12,21 +12,21 @@ Looking into the source code, there seems to be another important responsibility
 
 == Reported Issues
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187226[ListView: EditEvent on cancel has incorrect index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226 ListView: EditEvent on cancel has incorrect index]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187229[TableView: NPE on access of event state on cancel]
+==== https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229 TableView: NPE on access of event state on cancel]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187307[ListView: receives editCancel event when edit is committed]
+==== https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307 ListView: receives editCancel event when edit is committed]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187309[TreeCell: must not interfere with custom commitHandler]
+==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187314[TableViewCell: must show backing data always]
+==== https://bugs.openjdk.java.net/browse/JDK-8187314[JDK-8187314 TableViewCell: must show backing data always]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187432[ListView: EditEvent on start has incorrect index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432 ListView: EditEvent on start has incorrect index]
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187473[TreeView: must have default editCommit handler]
+==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
 
-
+==== https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474 TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
 
 == Tested (Mis-)Behaviour
 
@@ -41,13 +41,16 @@ Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingemp
 |okay
 
 |startOnCell
-|index -1
-|null tablePosition, control editLocation not updated
-|control editLocation not updated
+|https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432:] index -1
+|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+
+https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition 
+|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+
 
 |cancelOnControl
-|index -1
-|null tablePosition
+|https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226:] index -1
+|https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePosition
 |okay
 
 |cancelOnCell
@@ -73,12 +76,12 @@ Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingemp
 |default handler on control
 |commit
 |commit
-|none
+|https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473:] none
 
-|touch data in commitEdit
+|sets data in commitEdit
 |no
 |no
-|yes
+|https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309:] yes
 
 
  
