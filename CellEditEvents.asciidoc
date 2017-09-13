@@ -164,4 +164,6 @@ Event.fireEvent(getTableColumn(), editEvent);
 updateItem(newValue, false); // <- wrong value if handler rejected commit
 ----
 
+=== PoC implementations for List/Table/TreeCell
 
+They are prefixed with `Debug` and reside in https://github.com/kleopatra/swingempire-fx/tree/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/cell[cell package], with (currently ;) https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/DebugCellTest.java[passing tests] 
