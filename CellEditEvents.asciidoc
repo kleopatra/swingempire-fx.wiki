@@ -7,6 +7,7 @@ The theme here is distribution of responsibility between (virtualized) Control, 
 * from the api javadoc on the control, we get the single method edit(editLocation) to either start or cancel an edit programmatically
 * class javadoc of http://download.java.net/java/jdk9/jfxdocs/javafx/scene/control/Cell.html[Cell] mentions the overall usage of start/commit/cancel, emphasizing the need to always call super in custom overrides
 * method javadoc of http://download.java.net/java/jdk9/jfxdocs/javafx/scene/control/Cell.html#commitEdit-T-[commitEdit] describes part of what the commit implementation does ( 1. fire the event to trigger the handler to write the edited value back to the data 2. begin (?) transition from editing to not-editing state), no such detail in the other two transition methods
+* method javadoc of http://download.java.net/java/jdk9/jfxdocs/javafx/scene/control/ListView.html#onEditCommitProperty--[ListView.onEditCommitProperty] states the responsibilities of ListCell.commitEdit as "handle firing this event, updating the view, and switching out of the editing state"
 
 Looking into the source code, there seems to be another important responsibility for cell methods, that is change the editing state of the virtualized control via its edit(location) method.
 
@@ -123,6 +124,23 @@ ignoreCancel = false;
 if (ignoreCancel) return;
 ...
 ----
+
+A cleaner fix (not fully testet yet) seems to be to change the sequence of handling.
+
+Is in core (fx9):
+
+1. fire editEvent
+2. switch out off editing state
+3. update visuals
+4. reset control's editing location
+
+Changed to (in DebugXXCell):
+
+1. switch out off editing state // <-- doing this first will effectively shield the cell from triggering a cancel round during commit
+2. reset control's editing location // <-- allows dynamic modification of items during commit
+3. fire editEvent
+4. update visuals
+
 
 ==== Note Table 
 
