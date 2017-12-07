@@ -25,11 +25,11 @@ Implementation note: fixed by adding focusListener in ComboBoxPopupControl which
 Created:: 2016-03-03 10:05
 Status:: duplicate of JDK-8150946
 
-Listeners to the focusedProperty are notified before the edited text is committed. That's inconsistent with the behavior of a TextField which has a TextFormatter attached: in this case the formatter's value is already updated at the time of being notified.
+Listeners to the focusedProperty are notified before the edited text is committed. That's inconsistent with the behavior of a TextField which has a TextFormatter attached: in this case the formatter's value is already updated at the time of being notified. Duplicate not technically, but for process reasons.
 
-Implementation note: conceded to not be technically a duplicate, marked as such for process reasons. The main issue here is the requirement for a stable sequence of listener notification: custom listeners must be guaranteed to be notified after system-installed listeners. That's the reason for installing the listener on the control (vs. by the skin)
+Implementation note: the main issue here is the requirement for a stable sequence of listener notification: custom listeners must be guaranteed to be notified after system-installed listeners. That's the reason for installing the listener on the control (vs. by the skin). Has precedence for TextInputControl, works fine.
 
-===== https://bugs.openjdk.java.net/browse/JDK-8150946[JDK-8150946 - Editable ComboBox / Spinner controls need uniform 'commit on focus lost' semantics]
+==== https://bugs.openjdk.java.net/browse/JDK-8150946[JDK-8150946 - Editable ComboBox / Spinner controls need uniform 'commit on focus lost' semantics]
 
 Created:: 2016-03-01 12:18
 Status:: fixed, 2016-06-21 01:46
