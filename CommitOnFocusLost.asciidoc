@@ -4,19 +4,46 @@ NOTE: this is a half-hearted draft ... the initial trigger was a https://bugs.op
 
 == Reported Issues
 
+==== https://bugs.openjdk.java.net/browse/JDK-8120120[ComboBox value should update when focus leaves it]
+
+Created:: 2012-05-10 00:09
+Status:: fixed, 2012-05-24 22:51
+
+Implementation note: was fixed by adding a focusListener in ComboBoxListViewSkin which calls setTextFromTextFieldToComboBox (aka: commit) 
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8136838[ComboBox, DatePicker: value not committed]
 
 Created:: 2015-09-21 18:14
-Status:: fixed and backported
+Status:: fixed and backported, 2015-10-02 05:02
 
-All text-like input controls (that is editable combo, picker, spinner) should commit an edited value on focusLost. 
+All text-like input controls (that is editable combo, picker, spinner - actually, the spinner isn't mentioned nor addressed in the fix!) should commit an edited value on focusLost. This issue was evaluated as a regression of https://bugs.openjdk.java.net/browse/JDK-8120120[JDK-8120120] introduced by fixing an https://bugs.openjdk.java.net/browse/JDK-8096725[issue of editable combo and picker in combination with default buttons]: that one added tweaks in ComboBoxBaseBehaviour, DatePickerBehaviour and ComboBoxPopupControl, the latter taking over some event dispatching ... 
 
-==== https://bugs.openjdk.java.net/browse/JDK-8151129[Editable Combo: update value too late on focusLost]
+Implementation note: fixed by adding focusListener in ComboBoxPopupControl which calls setTextFromTextFieldToComboBox (aka: commit). The analysis was that the focusListener was lost ... but that's wrong: was still there (but not reached
+
+==== https://bugs.openjdk.java.net/browse/JDK-8151129[JDK-8151129 - Editable Combo: update value too late on focusLost]
 
 Created:: 2016-03-03 10:05
-Status:: open
+Status:: duplicate of JDK-8150946
 
 Listeners to the focusedProperty are notified before the edited text is committed. That's inconsistent with the behavior of a TextField which has a TextFormatter attached: in this case the formatter's value is already updated at the time of being notified.
+
+Implementation note: conceded to not be technically a duplicate, marked as such for process reasons. The main issue here is the requirement for a stable sequence of listener notification: custom listeners must be guaranteed to be notified after system-installed listeners. That's the reason for installing the listener on the control (vs. by the skin)
+
+===== https://bugs.openjdk.java.net/browse/JDK-8150946[JDK-8150946 - Editable ComboBox / Spinner controls need uniform 'commit on focus lost' semantics]
+
+Created:: 2016-03-01 12:18
+Status:: fixed, 2016-06-21 01:46
+
+Fix adds commit/cancel api to ComboBox and Spinner (and forgot DatePicker!) and use the commit in a focusListener. 
+
+Implementation note: moved focusListener from skin into control. 
+
+==== https://bugs.openjdk.java.net/browse/JDK-8191995[JDK-8191995 - Regression: DatePicker must commit on focusLost]
+
+Created:: 2017-11-28 15:17
+Status:: open
+
+Regression introduced by a combination of moving focusListener from skin into control and forgetting DatePicker in adding commit/cancel api.
 
 == Definition
 
