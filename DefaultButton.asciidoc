@@ -1,0 +1,39 @@
+= Text Edits and Default Buttons
+
+== Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8096725[JDK-8096725 - ComboBox, DatePicker: Buttons set to default/cancel are not reacting to ComboBox enter/esc keys]
+
+Created:: 2013-12-02 16:31
+Status:: fixed, 2015-05-13 06:17
+
+==== https://bugs.openjdk.java.net/browse/JDK-8193311[JDK-8193311 - Spinner: default button not activated on ENTER]
+
+Created:: 2017-12-11
+Status:: new
+
+== Definition
+
+Behaviour is platform-dependent. For Windows (from javadoc of Button):
+
+Default:: A default Button receives ENTER key presses when it has focus. When the default button does not have focus, and focus is on another Button control, the ENTER key press will be received by the other, non-default Button. When focus is elsewhere in the user interface, and not on any Button, the ENTER key press will be received by the default button, if one is specified, and if no other node in the scene consumes it first. 
+
+Escape:: A Cancel Button is the button that receives a keyboard VK_ESC press, if no other node in the scene consumes it.
+
+Default:: (from https://wiki.openjdk.java.net/display/OpenJFX/Button+User+Experience+Documentation[openjfx wiki]) The Enter and Return equivalents activate the default command button unless keyboard focus is currently on a component that accepts the Enter or Return key. For instance, if the insertion point is in a multiline text area and the user presses Enter, the insertion point moves to the beginning of a new line rather than activating a default button. Users can press Ctrl-Tab to move the focus out of the current component and then press Enter.
+
+== Implications for Textual Input Controls
+
+All editable textual input controls - TextField, Spinner, ComboBox, DatePicker (not TextArea, see above) - must behave in the same way. Question is, what constitutes a "component that accepts the Enter/consume it first": both are technical/implementational terms. In particular, is a technical "commit" - that is, convert the edited text to the components' value - already a "consume"? W/out formatter? Action handler?
+
+[cols="3*", options = "header"]
+|===
+|Component |Commit Semantics |Action Handler
+
+|TextField w/out Formatter |yes/no |yes
+|ComboBox |yes |yes
+|DatePicker |yes |yes
+|Spinner |yes |no
+|===
+
+
