@@ -25,7 +25,9 @@ Seems to be the connector to the underlying data, mainly updating the data on co
 
 === Cell
 
-Working horse in editing state transitions. The tasks in all (?) transition methods:
+Working horse in editing state transitions. Transitions can be triggered by a change of the editing location of the control or by user-interaction on the cell itself. As an implementation artefact (some would call it bug ;) an edit is cancelled on any modification of the underlying data and on scrolling, both had introduced issues in cell re-use.
+
+The tasks in all (?) transition methods:
 
 * toggle cell editing flag: this is implemented in Cell editing transition methods which call the private setter of the editingProperty (which is read-only). There is no possibility to update the property directly, that's why subclasses must call super. 
 * notify editHandlers installed on the control: they fire control-specific editEvents which carry at least the type of the state transition (cancel), the location (start/commit) and new/old value (commit). 
