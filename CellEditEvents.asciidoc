@@ -11,6 +11,31 @@ The theme here is distribution of responsibility between (virtualized) Control, 
 
 Looking into the source code, there seems to be another important responsibility for cell methods, that is change the editing state of the virtualized control via its edit(location) method.
 
+== (Assumed) Distribution of Responsibilities
+
+Basically, there are three collaborators: Control, EditHandler, Cell - the latter seems to be the central protagonist. 
+
+=== Control
+
+The control has only minimal (and incomplete!) api to trigger editing state transitions. It has a notion of "location" of the editing (maybe a row index or a TablePosition, f.i.). That location is observable. It's value being a valid (zero-or-positive index or not-null, f.i.) indicates being in editing state, otherwise it's not in editing state. Note: the location must be in the visible part of the control.
+
+=== EditHandler
+
+Seems to be the connector to the underlying data, mainly updating the data on commit notification. Validation on commit? 
+
+=== Cell
+
+Working horse in editing state transitions. The tasks in all (?) transition methods:
+
+* toggle cell editing flag: this is implemented in Cell editing transition methods which call the private setter of the editingProperty (which is read-only). There is no possibility to update the property directly, that's why subclasses must call super. 
+* notify editHandlers installed on the control: they fire control-specific editEvents which carry at least the type of the state transition (cancel), the location (start/commit) and new/old value (commit). 
+* update edit location on control
+* update visual state of cell
+
+
+
+
+
 == Tested (Mis-)Behaviour
 
 Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/CellTest.java[test results], table content is state of editEvents received by added eventHandlers, others explicitly noted
