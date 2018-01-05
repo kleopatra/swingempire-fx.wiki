@@ -163,15 +163,16 @@ Is in core (fx9):
 
 Changed to (in DebugXXCell, pre Jan2018):
 
-1. switch out off editing state // <-- doing this first will effectively shield the cell from triggering a cancel round during commit
-2. reset control's editing location // <-- allows dynamic modification of items during commit
+1. switch out off editing state // <- doing this first will effectively shield the cell from triggering a cancel round during commit
+2. reset control's editing location // <- allows dynamic modification of items during commit (only if no cells are created during the modification)
 3. fire editEvent
 4. update visuals
 
 Changed to (in DebugListCell, Jan2018)
-. switch out off editing state // <-- doing this first will effectively shield the cell from triggering a cancel round during commit
+
+. switch out off editing state // <- doing this first will effectively shield the cell from triggering a cancel round during commit
 . update visuals 
-. reset control's editing location // <-- allows dynamic modification of items during commit
+. reset control's editing location 
 . fire editEvent // must not do before update editing location because handler will update data which in turn will trigger a cancel edit (incorrect behaviour, but fix for weird data inconsistencies)
 
 ==== Note Table 
