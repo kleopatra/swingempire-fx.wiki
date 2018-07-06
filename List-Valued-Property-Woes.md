@@ -16,7 +16,7 @@ Recently stumbled across a patch of smelly code:
 
 Both the selectionModel and the skin must (and do!) listen to changes of the items property to update their own state appropriately. So why is the owner of the property going dirty by calling private (the public scope of skin's method is just a technicality due to living in another package, intention is private as well) update methods in collaborators?
 
-[RT-15793](https://javafx-jira.kenai.com/browse/RT-15793) comes with an example (yeah, like them, too :-), its guts:
+[JDK-8113769 (was: RT-15793)](https://bugs.openjdk.java.net/browse/JDK-8113769) comes with an example (yeah, like them, too :-), its guts:
 
     ListView listView = new ListView();
     ObservableList list = FXCollections.observableArrayList();
@@ -64,11 +64,11 @@ Bingo! Finally found the reason: no event fired if the currentValue.equals(oldVa
 
 With that result, we could argue a usage error in collaborators' code - they simply must not use a ChangeListener for observing list-valued properties. Done, throwing ball back to client code and leaning back. 
 
-Also, the temporary fix (living a long life since 2011, as many FIXME's do :-) above isn't a solution. It's brittle to try to know all potential listening collaborators and [somehow failed RT-38731](https://javafx-jira.kenai.com/browse/RT-38731).
+Also, the temporary fix (living a long life since 2011, as many FIXME's do :-) above isn't a solution. It's brittle to try to know all potential listening collaborators and [somehow failed JDK-8095404 (was: RT-38731)](https://bugs.openjdk.java.net/browse/JDK-8095404).
 
 Then, what **IS** a solution? 
 
-ListProperty comes to mind and partial support: it's intended to fire on identity check (and does after fixing [RT-38770](https://javafx-jira.kenai.com/browse/RT-38770). So the task is to somehow adapt/bind the listValued property to a listProperty and only listen/talk to the latter. 
+ListProperty comes to mind and partial support: it's intended to fire on identity check (and does after fixing [JDK-8094799 (was: RT-38770)](https://bugs.openjdk.java.net/browse/JDK-8094799). So the task is to somehow adapt/bind the listValued property to a listProperty and only listen/talk to the latter. 
 
 The magic resides in listening to invalidation (vs change) - those are fired always. For read-only adapters it's fine to bind the listProperty:
 
