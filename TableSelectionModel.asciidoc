@@ -1,0 +1,52 @@
+= Notes on TableSelectionModel
+
+Trying to sort out api naming confusion when opening up the scrolling methods in TableViewSkinBase. What exactly is the meaning of previous/next, which collaborator controls it and when are they called. The debate is on the api doc of TableViewSkinBase.onFocusPrevious, so taking _previous_ as example for comparison. 
+
+All onXXPreviousYY (with XX == Focus/Select and YY == Cell) are called when a focus/selection change had been triggered by the behaviour (aka: user interaction with the table), that is _after_ the change has been done. The task is to scroll to the new focus/selection.
+
+== Navigational Methods
+
+## Focus
+
+[cols="3*", options = "header"]
+|===
+
+|Collaborator |Previous | Left
+
+|TableFocusModel
+|focusPrevious, focusAboveCell
+|focusLeftCell
+
+|TableViewBehaviorBase
+|focusPreviousRow
+|focusLeftCell
+
+| |setOnFocusPreviousRow |setOnFocusPreviousRow
+
+|TableViewSkinBase
+|onFocusPreviousCell
+|onFocusPreviousCell
+
+|===
+
+## Selection
+
+[cols="3*", options = "header"]
+|===
+
+|Collaborator |Previous | Left
+
+|TableSelectionModel
+|selectPrevious, selectAboveCell
+|selectLeftCell
+
+|TableViewBehaviorBase
+|selectPreviousRow |selectLeftCell
+
+| |setOnSelectPreviousRow |setOnSelectLeftCell
+
+|TableViewSkinBase
+|onSelectPreviousCell |onSelectLeftCell
+
+
+
