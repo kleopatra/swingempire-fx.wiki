@@ -6,6 +6,33 @@ All onXXPreviousYY (with XX == Focus/Select and YY == Cell) are called when a fo
 
 == Navigational Methods
 
+Semantic navigation is controlled by the SelectionModel. 
+
+* 1D: SelectionModel specifies a selectedIndex. Relative selection navigation methods are previous/next. They are in the coordinate space of seletedIndex.
+* 2D: TableSelectionModel adds api to select a cell (combine index and column). Additional relative cell selection navigation methods are leftCell/aboveCell.
+
+The exact behaviour is left to the concrete implementation. In particular, collaborators can't know how the (1D) navigation is implemented: f.i. TableViewArraySelectionModel implements different behaviour depending on cellSelectionEnabled.
+ 
+## Selection
+
+[cols="3*", options = "header"]
+|===
+
+|Collaborator |Previous | Left
+
+|TableSelectionModel
+|selectPrevious, selectAboveCell
+|selectLeftCell
+
+|TableViewBehaviorBase
+|selectPreviousRow |selectLeftCell
+
+| |setOnSelectPreviousRow |setOnSelectLeftCell
+
+|TableViewSkinBase
+|onSelectPreviousCell |onSelectLeftCell
+|===
+
 ## Focus
 
 [cols="3*", options = "header"]
@@ -28,25 +55,6 @@ All onXXPreviousYY (with XX == Focus/Select and YY == Cell) are called when a fo
 |onFocusPreviousCell
 
 |===
-
-## Selection
-
-[cols="3*", options = "header"]
-|===
-
-|Collaborator |Previous | Left
-
-|TableSelectionModel
-|selectPrevious, selectAboveCell
-|selectLeftCell
-
-|TableViewBehaviorBase
-|selectPreviousRow |selectLeftCell
-
-| |setOnSelectPreviousRow |setOnSelectLeftCell
-
-|TableViewSkinBase
-|onSelectPreviousCell |onSelectLeftCell
 
 
 
