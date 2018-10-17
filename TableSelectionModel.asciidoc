@@ -56,6 +56,8 @@ The exact behaviour is left to the concrete implementation. In particular, colla
 
 |===
 
+== Conclusion
+
 Current methods in TableViewSkinBase and TableViewBehaviourBase partly use different method names (see tables above), different both from model names and from each other. That mixture is confusing (as seen in the review). Pulling API in TableViewSkinBase up into public/protected scope feels like a good time to clean up. 
 
 The goals:
