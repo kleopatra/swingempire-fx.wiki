@@ -1,0 +1,30 @@
+= (Not only) TextField: Dispatch ActionEvent
+
+== Reported Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8207759[VK_ENTER not consumed by TextField when default Button exists]
+
+Created:: 2018-07-17 22:25
+Status:: open fx12
+
+==== https://bugs.openjdk.java.net/browse/JDK-8092352[Skip dispatching event when no handlers are registered]
+
+Created:: 2012-08-03 18:02
+Status:: rfe, open fx12
+
+EventHandlerManager's methods dispatchCapturingEvent and dispatchBubblingEvent have TODOs: skip when no filters/handlers are registered in the CompositeEventHandler. This is not only a sanitary issue: a side-effect is to copy the fired event, such that the target/handler consumes that copy vs. the original - the sender has no means to test for consume.
+
+==== https://bugs.openjdk.java.net/browse/JDK-8091151[Some Events shouldn't go through the EventTarget hierarchy when fired]
+
+Created:: 2014-03-27 08:37
+Status:: rfe, open fx12
+
+This is specifically for ActionEvent: they are meant for a specific target. 
+
+Passing them through filters, obviates any consuming, see the issue above.
+
+
+
+
+
+
