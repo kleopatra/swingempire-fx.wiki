@@ -14,4 +14,6 @@ https://github.com/kleopatra/swingempire-fx/wiki/ComboBoxTableCell[ComboBoxTable
 
 https://github.com/kleopatra/swingempire-fx/wiki/CommitOnFocusLost[Commit edits]
 
+https://github.com/kleopatra/swingempire-fx/wiki/Event-Dispatch-for-ActionEvent[Event Dispatch for ActionEvent]
+
 https://github.com/kleopatra/swingempire-fx/wiki/ContextMenu[ContextMenu]
