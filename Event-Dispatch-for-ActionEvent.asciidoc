@@ -2,12 +2,12 @@
 
 == Reported Issues
 
-==== https://bugs.openjdk.java.net/browse/JDK-8207759[VK_ENTER not consumed by TextField when default Button exists]
+==== https://bugs.openjdk.java.net/browse/JDK-8207759[JDK-8207759: VK_ENTER not consumed by TextField when default Button exists]
 
 Created:: 2018-07-17 22:25
 Status:: open fx12
 
-==== https://bugs.openjdk.java.net/browse/JDK-8090230[ESCAPE key doesn't hide Popup if a TextField on Popup has focus]
+==== https://bugs.openjdk.java.net/browse/JDK-8090230[JDK-8090230: ESCAPE key doesn't hide Popup if a TextField on Popup has focus]
 
 Created:: 2013-05-15 23:05
 Status:: fixed fx9 2015-10-14 02:19
@@ -15,21 +15,21 @@ Status:: fixed fx9 2015-10-14 02:19
 The fixed changed the consume mechanics for ESCAPE: previously it was consumed always, with the fix it is consumed only if the field has a TextFormatter (besides adding a if-else block to the cancelEdit, the mapping was changed to not auto-consume and the else delegate to super - which essentially forwards to parent - instead of forwarding to parent directly). This led to unexpected behavior in TextField with formatter, a related question on SO: https://stackoverflow.com/q/50970411/203657[Escape from a Number TextField in a JavaFX dialog]
 
 
-==== https://bugs.openjdk.java.net/browse/JDK-8092352[Skip dispatching event when no handlers are registered]
+==== https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352: Skip dispatching event when no handlers are registered]
 
 Created:: 2012-08-03 18:02
 Status:: rfe, open fx12
 
 EventHandlerManager's methods dispatchCapturingEvent and dispatchBubblingEvent have TODOs: skip when no filters/handlers are registered in the CompositeEventHandler. This is not only a sanitary issue: a side-effect is to copy the fired event, such that the target/handler consumes that copy vs. the original - the sender has no means to test for consume.
 
-==== https://bugs.openjdk.java.net/browse/JDK-8091151[Some Events shouldn't go through the EventTarget hierarchy when fired]
+==== https://bugs.openjdk.java.net/browse/JDK-8091151[JDK-8091151: Some Events shouldn't go through the EventTarget hierarchy when fired]
 
 Created:: 2014-03-27 08:37
 Status:: rfe, open fx12
 
 This is specifically for ActionEvent: they are meant for a specific target. 
 
-Passing them through filters, obviates any consuming, see the issue above.
+Passing them through filters obviates any consuming, see comment to https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352] above.
 
 
 
