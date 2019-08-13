@@ -14,12 +14,17 @@ Status:: fixed fx9 2015-10-14 02:19
 
 The fixed changed the consume mechanics for ESCAPE: previously it was consumed always, with the fix it is consumed only if the field has a TextFormatter (besides adding a if-else block to the cancelEdit, the mapping was changed to not auto-consume and the else delegate to super - which essentially forwards to parent - instead of forwarding to parent directly). This led to unexpected behavior in TextField with formatter, a related question on SO: https://stackoverflow.com/q/50970411/203657[Escape from a Number TextField in a JavaFX dialog]
 
+==== https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774: TextField: must not forward ENTER if actionHandler consumed the actionEvent]
+
+Created:: 2018-07-18 14:06
+Status:: open fx11
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467: Fired ActionEvent not consumed if (unrelated!) EventFilter in dispatch chain]
 
 Created:: 2019-08-13
 Status:: New 
 
-This is critical because the mere presence of an EventFilter prevents the correct program flow f.i. it TextFieldBehavior.fire: it must be able to detect whether or not the actionEvent it sent around has been consumed and either consume (or not) the received ENTER.
+This is critical because the mere presence of an EventFilter prevents the correct program flow f.i. it TextFieldBehavior.fire: it must be able to detect whether or not the actionEvent it sent around has been consumed and either consume (or not) the received ENTER, see https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467]
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352: Skip dispatching event when no handlers are registered]
 
