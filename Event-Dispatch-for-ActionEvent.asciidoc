@@ -1,3 +1,5 @@
+NOTE: this is a draft for an overview on issues related to cancel/commit textual input. Is related to https://github.com/kleopatra/swingempire-fx/wiki/CommitOnFocusLost[CommitOnFocusLost] with a slightly different focus (or not, we'll see)
+
 = (Not only) TextField: Dispatch ActionEvent
 
 == Related Issues
