@@ -1,4 +1,4 @@
-NOTE: this is a half-hearted draft ... the initial trigger was https://bugs.openjdk.java.net/browse/JDK-8136838[bug JDK-8136838 (which is fixed)] in committing, further intention was to http://stackoverflow.com/q/32620739/203657[explore extended usage of TextFormatter]. https://github.com/kleopatra/swingempire-fx/wiki/Event-Dispatch-for-ActionEvent[Related with slightly different focus] 
+NOTE: this is a half-hearted draft ... the initial trigger was https://bugs.openjdk.java.net/browse/JDK-8136838[bug JDK-8136838 (which is fixed)] in committing, further intention was to http://stackoverflow.com/q/32620739/203657[explore extended usage of TextFormatter]. There's also a https://github.com/kleopatra/swingempire-fx/wiki/Event-Dispatch-for-ActionEvent[related draft] with slightly different focus (or not, we'll see) 
 
 = Commit Text Edits
 
