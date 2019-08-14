@@ -56,6 +56,26 @@ This is specifically for ActionEvent: they are meant for a specific target.
 
 Passing them through filters obviates any consuming, see comment to https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352] above.
 
+== Work on Improvements/Fixes
+
+When/what/how enter/escape keys on a TextField are handled exactly, is an implementation detail of TextFieldBehavior and has undergone adhoc changes to fix issues (at least on face value). The mechanics are complex due to several (not necessarily orthogonal) states: 
+
+- with/out TextFormatter
+- with/out onAction
+- with/out actionHandler added
+- standalone or editor in controls like ComboBox et al
+
+Experiments with a general approach for all those (off core fx) are hampered by Behavior/InputMap not being public api and the behavior fields in controls being private and final. Consequently, dirty hacks are needed:
+
+- access the control's behavior field reflectively
+- replace mappings in the behavior's inputMap with custom mappings
+
+The behavior's "nearest" collaborator is TextFieldSkin, my extension is https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/skin/XTextFieldSkin.java[XTextFieldSkin]. I'm in the process of increasing test coverage with TestFX (tests reside in https://github.com/kleopatra/swingempire-fx/tree/master9/fx8-swingempire/src/testfxdependent/demo/de/swingempire/testfx/textinput[de.swingempire.testfx.textinput] starting with X/TextField)
+
+=== Current (fx11) Implementation
+
+=== Custom XTextFieldSkin
+
 
 
 
