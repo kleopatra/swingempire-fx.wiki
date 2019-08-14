@@ -1,11 +1,18 @@
 = (Not only) TextField: Dispatch ActionEvent
 
-== Reported Issues
+== Related Issues
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8207759[JDK-8207759: VK_ENTER not consumed by TextField when default Button exists]
 
 Created:: 2018-07-17 22:25
 Status:: open fx12
+
+==== https://bugs.openjdk.java.net/browse/JDK-8152557[JDK-8152557: TextField/ComboBox: inconsistent state on receiving ActionEvent]
+
+Created:: 2016-03-23 15:21
+Status:: fixed fx9 2016-06-29 01:13
+
+The issue was that the - potentially changed - text was not yet committed when receiving the actionEvent such that a formatter's value != text. Solved by changing the sequence of method calls. 
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8090230[JDK-8090230: ESCAPE key doesn't hide Popup if a TextField on Popup has focus]
 
