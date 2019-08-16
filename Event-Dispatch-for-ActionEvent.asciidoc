@@ -93,7 +93,7 @@ Enter - keyMapping is auto-consume, calls `fire(KeyEvent)` which
 . fires the actionEvent on textField
 . calls `forwardToParent(keyEvent)` if the action is not consumed and the field has no onAction handler (todo: why special case the mere having an onAction?)
 
-Note the null as eventTarget, which leads to creating and passing around a copy immediately such the consumed state of the fired action is always false.
+Note the null as eventTarget, which leads to creating and passing around a copy immediately such the consumed state of the fired action is always false, see https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774]
 
 ==== Resulting Semantics
 
