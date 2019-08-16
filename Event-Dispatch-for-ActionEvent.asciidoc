@@ -122,7 +122,7 @@ Enter - keyMapping is not auto-consuming, calls `fire(KeyEvent)` which
 Notes
 
 - the dirty check compares the textField's text against the formatter's converted value (todo: might not be good enough with real formats?) and returns true if they are not equal. TextFields without formatter are never dirty.
-- passing in the textField as eventTarget to the action prevents its immediate copy 
+- passing in the textField as eventTarget to the action prevents its immediate copy, alleviating https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774]
 - that's not good enough if there are eventFilters around in the parent dispatch chain, see https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467]. The hack around is to store the fired event in the field's property map and provide a utility method that client code can use to consume it. Requires collaboration of clients to be effective.
 
 
