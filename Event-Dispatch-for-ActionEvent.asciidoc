@@ -76,10 +76,54 @@ The behavior's "nearest" collaborator is TextFieldSkin, my extension is https://
 
 === Current (fx11) Implementation
 
+==== Implementation of escape/enter mapping by TextFieldBehavior
+
+Escape - keyMapping is not auto-consume, calls `cancel(KeyEvent)` which
+
+*  with textFormatter, 
+. calls `textField.cancelEdit()` 
+. consumes keyEvent
+* without textFormatter
+. calls `super.cancelEdit(KeyEvent)` (which effectively fires the keyEvent on parent)
+
+Enter - keyMapping is auto-consume, calls `fire(KeyEvent)` which
+
+. calls `textField.commitValue()`
+. creates actionEvent with `new ActionEvent(textField, null)` 
+. fires the actionEvent on textField
+. calls `forwardToParent(keyEvent)` if the action is not consumed and the field has no onAction handler
+
+Note the null as eventTarget, which leads to creating and passing around a copy immediately such the consumed state of the fired action is always false.
+
+==== Resulting Semantics
+
+Escape:: consumed always with textFormatter, consumed never without textFormatter
+
+Enter:: consumed always with onAction, consumed never without onAction
+
 === Custom XTextFieldSkin
 
+==== Implementation of escape/enter mapping by XTextFieldSkin
 
+Escape - keyMapping is not auto-consuming, calls `cancel(KeyEvent)` which
 
+. checks whether the textField is dirty (== has uncommitted changes)
+. calls `textField.cancelEdit()` 
+. consumes the keyEvent if textField was dirty
+
+Enter - keyMapping is not auto-consuming, calls `fire(KeyEvent)` which
+
+. checks whether the textField is dirty
+. calls `textField.commitValue()`
+. creates an actionEvent with `new ActionEvent(textField, textField)`
+. fires the actionEvent on textField
+. consumes the keyEvent if textField was dirty or the action is consumed or the field has a onAction
+
+Notes
+
+- the dirty check compares the textField's text against the formatter's converted value (todo: might not be good enough with real formats?) and returns true if they are not equal. TextFields without formatter are never dirty.
+- passing in the textField as eventTarget to the action prevents its immediate copy 
+- that's not good enough if there are eventFilters around in the parent dispatch chain, see https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467]. The hack around is to store the fired event in the field's property map and provide a utility method that client code can use to consume it. Requires collaboration of clients to be effective.
 
 
 
