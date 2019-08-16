@@ -30,6 +30,13 @@ Status:: fixed fx9 2015-10-14 02:19
 
 The fixed changed the consume mechanics for ESCAPE: previously it was consumed always, with the fix it is consumed only if the field has a TextFormatter (besides adding a if-else block to the cancelEdit, the mapping was changed to not auto-consume and the else delegate to super - which essentially forwards to parent - instead of forwarding to parent directly). This led to unexpected behavior in TextField with formatter, a related question on SO: https://stackoverflow.com/q/50970411/203657[Escape from a Number TextField in a JavaFX dialog]
 
+==== https://bugs.openjdk.java.net/browse/JDK-8207385[JDK-8207385: CustomMenuItem in MenuButton triggers wrong EventHandler]
+
+Created:: 2018-07-16 10:57
+Status:: open fx11
+
+The issue is that enter on focused textField in a custom menuItem triggers the action handler of the menuItem above the custom. The reason is (at least) twofold: 1. textFieldBehavior forwards the keyEvent to parent (because it can't detect whether it is consumed or not - the example in the report/SO question should but doesn't ) 2. bug in internal book keeping in the MenuItemContainer. Todo: check if XTextFieldSkin combined with consuming the event helps.
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774: TextField: must not forward ENTER if actionHandler consumed the actionEvent]
 
 Created:: 2018-07-18 14:06
