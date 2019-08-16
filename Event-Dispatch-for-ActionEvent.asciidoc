@@ -91,7 +91,7 @@ Enter - keyMapping is auto-consume, calls `fire(KeyEvent)` which
 . calls `textField.commitValue()`
 . creates actionEvent with `new ActionEvent(textField, null)` 
 . fires the actionEvent on textField
-. calls `forwardToParent(keyEvent)` if the action is not consumed and the field has no onAction handler
+. calls `forwardToParent(keyEvent)` if the action is not consumed and the field has no onAction handler (todo: why special case the mere having an onAction?)
 
 Note the null as eventTarget, which leads to creating and passing around a copy immediately such the consumed state of the fired action is always false.
 
@@ -117,7 +117,7 @@ Enter - keyMapping is not auto-consuming, calls `fire(KeyEvent)` which
 . calls `textField.commitValue()`
 . creates an actionEvent with `new ActionEvent(textField, textField)`
 . fires the actionEvent on textField
-. consumes the keyEvent if textField was dirty or the action is consumed or the field has a onAction
+. consumes the keyEvent if textField was dirty or the action is consumed or the field has a onAction (todo: special case the mere having an onAction taken from core, not quite sure if we should)
 
 Notes
 
@@ -125,5 +125,8 @@ Notes
 - passing in the textField as eventTarget to the action prevents its immediate copy, alleviating https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774]
 - that's not good enough if there are eventFilters around in the parent dispatch chain, see https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467]. The hack around is to store the fired event in the field's property map and provide a utility method that client code can use to consume it. Requires collaboration of clients to be effective.
 
+==== Resulting Semantics
 
+Escape:: consumed if text is dirty 
+Enter:: consumed if text is dirty or the fired actionEvent was consumed (todo: or the field has an onAction handler)
 
