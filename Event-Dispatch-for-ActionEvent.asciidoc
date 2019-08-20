@@ -23,6 +23,8 @@ Status:: fixed fx9 2016-06-29 01:14
 
 Issue is that sequence in EventDispatch is broken. Fix (probably) introduced regression of https://bugs.openjdk.java.net/browse/JDK-8145515[JDK-8145515]. The fixing of the former was to fire the enter key back into the TextField if not consumed - this fix does so only if not consumed and eventType is keyReleased. 
 
+TODO:: still broken for editable combo, report
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8229914[JDK-8229914: Regression: eventFilter on TextField in editable ComboBox doesn't receive ENTER]
 
 Created:: 2019-08-20
