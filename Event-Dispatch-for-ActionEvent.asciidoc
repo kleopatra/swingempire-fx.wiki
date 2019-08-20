@@ -16,6 +16,15 @@ Status:: fixed fx9 2016-06-21 01:45
 
 EventFilter for ENTER on combo's TextField is not notified. Reason is special casing of enter in many places (without, there's an event explosiong, according to Jonathan), in particular forwardToParent. Fixed by firing the event directly on the textField after having set a value with key TextInputControlBehavior.DISABLE_FORWARD_TO_PARENT to true.
 
+==== https://bugs.openjdk.java.net/browse/JDK-8149622[JDK-8149622: ComboBox produces unexpected event behaviour when ENTER key is pressed]
+
+Created:: 2016-02-10 11:45 
+Status:: fixed fx9 2016-06-29 01:14
+
+Issue is that sequence in EventDispatch is broken. Fix (probably) introduced regression of https://bugs.openjdk.java.net/browse/JDK-8145515[JDK-8145515]. The fixing of the former was to fire the enter key back into the TextField if not consumed - this fix does so only if not consumed and eventType is keyReleased. 
+
+TODO:: report regression.
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8152557[JDK-8152557: TextField/ComboBox: inconsistent state on receiving ActionEvent]
 
 Created:: 2016-03-23 15:21
