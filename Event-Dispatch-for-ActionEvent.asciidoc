@@ -63,7 +63,7 @@ The issue is that enter on focused textField in a custom menuItem triggers the a
 ==== https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774: TextField: must not forward ENTER if actionHandler consumed the actionEvent]
 
 Created:: 2018-07-18 14:06
-Status:: open fx11, https://github.com/javafxports/openjdk-jfx/pull/575[Pull request 575]
+Status:: open fx11, pending https://github.com/javafxports/openjdk-jfx/pull/575[pull request 575]
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8229467[JDK-8229467: Fired ActionEvent not consumed if (unrelated!) EventFilter in dispatch chain]
 
