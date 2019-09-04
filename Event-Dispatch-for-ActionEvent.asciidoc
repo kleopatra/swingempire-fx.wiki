@@ -75,7 +75,7 @@ This is critical because the mere presence of an EventFilter prevents the correc
 ==== https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352: Skip dispatching event when no handlers are registered]
 
 Created:: 2012-08-03 18:02
-Status:: rfe, open fx12
+Status:: rfe, open fx12, pending https://github.com/javafxports/openjdk-jfx/pull/580[pull request 580]
 
 EventHandlerManager's methods dispatchCapturingEvent and dispatchBubblingEvent have TODOs: skip when no filters/handlers are registered in the CompositeEventHandler. This is not only a sanitary issue: a side-effect is to copy the fired event, such that the target/handler consumes that copy vs. the original - the sender has no means to test for consume.
 
