@@ -197,3 +197,15 @@ CompositeEventHandler keeps the contained handlers in (basically) a linked list 
 - implementations of bubbling/capturing as no-op for the state which doesn't apply
 - disconnected flag to support weakEventHandler
 
+[%header, cols=5*]
+|===
+
+| 2+^|HandlerRecord 2+^|FilterRecord 
+
+|type |NormalEventHandler |WeakEventHandler |NormalEventHandler |WeakEventHandler
+|capturing 2+^|no-op 2+^|handle
+|bubbling 2+^|handle 2+^|no-op
+|isFilter 2+^|false 2+^|true
+|stores 2+^|!isFilter 2+^|isFilter
+|disconnected |false |garbadgeCollected |false |garbageCollected
+|=== 
