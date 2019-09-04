@@ -197,6 +197,8 @@ CompositeEventHandler keeps the contained handlers in (basically) a linked list 
 - implementations of bubbling/capturing as no-op for the state which doesn't apply
 - disconnected flag to support weakEventHandler
 
+Summary: 
+
 .EventProcessorRecord
 [%header, cols="5*", width=100]
 |===
