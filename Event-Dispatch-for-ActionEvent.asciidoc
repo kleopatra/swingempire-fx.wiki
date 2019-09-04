@@ -202,10 +202,10 @@ CompositeEventHandler keeps the contained handlers in (basically) a linked list 
 
 | 2+^|HandlerRecord 2+^|FilterRecord 
 
-|type |NormalEventHandler |WeakEventHandler |NormalEventHandler |WeakEventHandler
+|eventHandler |normal |weak |normal |weak
 |capturing 2+^|no-op 2+^|handle
 |bubbling 2+^|handle 2+^|no-op
 |isFilter 2+^|false 2+^|true
 |stores 2+^|!isFilter 2+^|isFilter
-|disconnected |false |garbadgeCollected |false |garbageCollected
+|disconnected |false |garbadgeCol |false |garbageCol
 |=== 
