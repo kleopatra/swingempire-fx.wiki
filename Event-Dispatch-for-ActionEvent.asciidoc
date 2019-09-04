@@ -160,3 +160,40 @@ Notes
 Escape:: consumed if text is dirty 
 Enter:: consumed if text is dirty or the fired actionEvent was consumed (todo: or the field has an onAction handler)
 
+=== Work on OpenJFX
+
+==== (Limited) Fix for https://bugs.openjdk.java.net/browse/JDK-8207774[JDK-8207774]
+
+Changing the created ActionEvent to have a not-null target fixes the issue in the scope of the TextFieldBehavior (see pending https://github.com/javafxports/openjdk-jfx/pull/575[pull request 575]). Can do nothing in that scope to really solve: the sender has no control about potential copies being passed around. 
+
+Options (none really attractive)
+
+- provide hack as in XTextFieldSkin by storing the sent action: requires knowledge of the hack in client scope
+- fix https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352] to prevent copies that are not used, WIP - alleviates but doesn't solve the problem
+- think about an enhanced dispatch mechanism for (not only) actionEvents, as suggested in https://bugs.openjdk.java.net/browse/JDK-8091151[JDK-8091151] - sounds like an epic change 
+
+==== Fix for https://bugs.openjdk.java.net/browse/JDK-8092352[JDK-8092352]
+
+The issue is formalized from a code comment in EventHandlerManager:
+
+        if (compositeEventHandler != null) {
+            // TODO: skip when no filters are registered in the
+            //       CompositeEventHandler (RT-23952)
+            event = fixEventSource(event, eventSource);
+            compositeEventHandler.dispatchCapturingEvent(event);
+        }
+
+The event is fixed (aka: copied) even if the composite handler is empty, that is has no filters/handlers. 
+
+To prevent the copy at in cases where it's not needed we need:
+
+- api on composite handler to check whether it contains filters/handlers
+- use the new api along with the null check to skip the copy/dispatch if empty in filters/handlers
+
+CompositeEventHandler keeps the contained handlers in (basically) a linked list of EventProcessorRecords: a record contains 
+
+- the actual handler (guaranteed to be not null)
+- state (by extension of basic record) of being either filter or handler
+- implementations of bubbling/capturing as no-op for the state which doesn't apply
+- disconnected flag to support weakEventHandler
+
