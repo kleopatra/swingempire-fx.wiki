@@ -7,7 +7,7 @@ NOTE: this is a draft for an overview on issues related to cancel/commit textual
 ==== https://bugs.openjdk.java.net/browse/JDK-8207759[JDK-8207759: VK_ENTER not consumed by TextField when default Button exists]
 
 Created:: 2018-07-17 22:25
-Status:: open fx12
+Status:: open fx13, pending https://github.com/openjdk/jfx/pull/15[pull request #15]
 
 The issue is a broken event dispatch sequence for ENTER: normally, the singleton handler (registered with setOnKeyPressed) would be notified as first of the bubbling phase, consuming would stop further bubbling - which behaves as expected for any key except ENTER. In that case, the singleton handler is notified as last in the bubbling phase, even after the scene's accelerators.
 
