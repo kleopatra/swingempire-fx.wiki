@@ -1,0 +1,53 @@
+NOTE: this is a summary of how divers bugs around Enter have been handled and which consequences (including regression/s) it had. Loosely related to https://github.com/kleopatra/swingempire-fx/wiki/Event-Dispatch-for-ActionEvent[Event Dispatch for ActionEvent]
+
+= ComboBox: History of Enter Handling
+
+== Related Issues
+
+==== https://bugs.openjdk.java.net/browse/JDK-8145515[JDK-8145515: addEventFilter for combobox editor does not react on key action enter]
+
+Created:: 2015-12-14 15:49 
+Status:: fixed fx9 2016-06-21 01:45
+
+==== https://bugs.openjdk.java.net/browse/JDK-8149622[JDK-8149622: ComboBox produces unexpected event behaviour when ENTER key is pressed]
+
+Created:: 2016-02-10 11:45 
+Status:: fixed fx9 2016-06-29 01:14
+
+==== https://bugs.openjdk.java.net/browse/JDK-8229914[JDK-8229914: Regression: eventFilter on TextField in editable ComboBox doesn't receive ENTER]
+
+Created:: 2019-08-20
+Status:: new fx11
+
+==== https://bugs.openjdk.java.net/browse/JDK-8229924[JDK-8229924: Editable ComboBox: broken sequence in event dispatch on Enter]
+
+Created:: 2019-08-20
+Status:: new
+
+== Summary
+
+All are about how/when ENTER is/not delivered to receivers. They differ in ComboBox state (not-/editable), pressed/released state of the event, receivers being filters/handlers and the misbehavior. The latter comes in two groups:
+
+Not delivered::
+  https://bugs.openjdk.java.net/browse/JDK-8145515[JDK-8145515] and its regression https://bugs.openjdk.java.net/browse/JDK-8229914[JDK-8229914] for keyPressed
+
+Broken dispatch sequence::
+ https://bugs.openjdk.java.net/browse/JDK-8149622[JDK-8149622] and its unfixed counter-part https://bugs.openjdk.java.net/browse/JDK-8229924[JDK-8229924] for editable ComboBox
+
+
+[%header, cols="3"]
+|===
+
+|  | JDK-8145515 | JDK-8149622
+
+|editable |true |false
+|key state |pressed |released
+|receiver |filter on editor |handlers and filters on combo and above
+|issue |not delivered |broken sequence
+
+|===
+
+== Chronology and Mechanics 
+
+- fix of JDK-8145515: added support to disable keyEvent forwarding of TextFieldBehaviour, used in ComboBoxSkin to disable for its editor and at the same time explicitly fire all types of Enter down into the editor.
+- fix of JDK-8149622: restrict fire down to keyReleased - this introduced the regression for keyPressed
