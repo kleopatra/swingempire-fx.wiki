@@ -55,7 +55,9 @@ Overview of state, for simplicity focused on the two that are fixed
 
 == Real Issue
 
-At the base of all these (and other) issue is using node.fireEvent(event) during _receiving_ the event - this leads to a broken event dispatch sequence with unhealty side-effects, see https://mail.openjdk.java.net/pipermail/openjfx-dev/2019-November/024014.html[for details]
+The underlying problem is that the editor is-a FakeFocusTextField which never is the focusOwner and consequently never receives keyEvents "naturally". Owning controls must take over the dispatch. Unfortunately, they do by using node.fireEvent(event) during _receiving_ the event - this leads to a broken event dispatch sequence with unhealty side-effects, see https://mail.openjdk.java.net/pipermail/openjfx-dev/2019-November/024014.html[for details].
+
+A real fix should drive to remove all xx.fireEvent during receiving them. The most promising approach might be to put in place a custom EventDispatcher that modifies the dispatch path for keyEvents to include the editor. That's actually working (read: I have a crude prototype) and fixes (nearly) all dispatch-related issues.
 
 
 
