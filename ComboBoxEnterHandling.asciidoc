@@ -34,6 +34,7 @@ Not delivered::
 Broken dispatch sequence::
  https://bugs.openjdk.java.net/browse/JDK-8149622[JDK-8149622] and its unfixed counter-part https://bugs.openjdk.java.net/browse/JDK-8229924[JDK-8229924] for editable ComboBox
 
+Overview of state, for simplicity focused on the two that are fixed
 
 [%header, cols="3"]
 |===
@@ -51,3 +52,12 @@ Broken dispatch sequence::
 
 - fix of JDK-8145515: added support to disable keyEvent forwarding of TextFieldBehaviour, used in ComboBoxSkin to disable for its editor and at the same time explicitly fire all types of Enter down into the editor.
 - fix of JDK-8149622: restrict fire down to keyReleased - this introduced the regression for keyPressed
+
+== Real Issue
+
+At the base of all these (and other) issue is using node.fireEvent(event) during _receiving_ the event - this leads to a broken event dispatch sequence with unhealty side-effects, see https://mail.openjdk.java.net/pipermail/openjfx-dev/2019-November/024014.html[for details]
+
+
+
+
+
