@@ -1,0 +1,61 @@
+== Memory Leaks in Skins
+
+Comment from https://github.com/openjdk/jfx/pull/147#issuecomment-602917764[Kevin]:: 
+
+In general, there are two approaches to avoiding listener-related memory leaks. One is to use a WeakListener; the other is to explicitly remove the listener when the object is removed or otherwise no longer needed. Using a WeakListener is certainly easier, but runs the risk of the listener *being removed too early* and *not cleaning up after itself*. I'm not suggesting that's the case here, but it is worth looking at. The one thing I would ask you to take a look at is whether it would matter if the old skin didn't call setDefaultButton(oldScene, false) when removed (and similarly setCancelButton).
+
+=== Removed too early
+
+As specified by the api doc of WeakListener: using code must keep a strong reference to the actual listener.
+
+=== Cleanup after itself
+
+==== http://tomasmikula.github.io/blog/2015/02/10/the-trouble-with-weak-listeners.html[The Trouble with Weak Listeners]
+
+- accidentally not having a strong listener (in chained bindings f.i.)
+- reactFx (and later Var/Val) has better support 
+- in a comment: removed only if gc actually is triggered - which might happen exactly at the time to listener is notified at which moment there's a strong reference to weakListener leading to not being garbage collected
+
+==== https://bugs.openjdk.java.net/browse/JDK-8095375[Only removed when change happens]
+
+resolved as wontfix
+
+- listener only removed when a change happens (which might not be the case for a long-lived property that's rarely to never changed, f.i. Locale that all nodes need to listen to)
+- from the other end (my digging): thought that expressionHelperBase.trim would remove garbage-collected weak listener - but doesn't: relies on the weaklistener removing itself - should it? Actually, trim does work - but only if the sizeOfListenerArray == oldCapacity
+
+== Patterns used in Skins
+
+=== Skin API 
+
+`registerChangeListener` builds a chain of consumers (one chain per property) that's registered as one (weakListener?) and explicitly removed in `dispose`. As long as the property has the same life-cycle as the control, we don't need to bother: it's either removed as well when the control dies or the listener is removed when only the skin goes out of strongly reachable scope.
+
+One drawback is that - while registered as ChangeListener - the information about the oldValue is lost. Another might be that it's hard to remove/replace/overload listener behavior without relying on implementation knowledge.
+
+=== Manual Weak/List/ChangeListener
+
+    ChangeListener<Some> someChangeListener = (ov, oldSome, newSome) -> {
+       if (oldSome != null) {
+          cleanup(oldSome);
+       } 
+       if (newSome != null) [
+          doStuff(newSome);
+       }
+    WeakChangeListener<Some> weakSomeChangeListener = new WeakChangeListener<>(someChangeListener);
+    
+    // in constructor/initialize
+    control.someProperty().addListener(weakSomeChangeListener);
+
+The options in dispose
+
+- do nothing
+- remove listener, even though it is weak
+
+    control.someProperty().removeListener(weakSomeChangeListener);
+
+- cleanup and remove listener
+
+    if (control.getSome() != null) {
+       cleanup(control.getSome());
+    }
+    control.someProperty().removeListener(weakSomeChangeListener);
+
