@@ -1,4 +1,4 @@
-== Memory Leaks in Skins
+== Memory Leaks in Skins and Behaviors
 
 Comment from https://github.com/openjdk/jfx/pull/147#issuecomment-602917764[Kevin]:: 
 
@@ -40,6 +40,7 @@ One drawback is that - while registered as ChangeListener - the information abou
        if (newSome != null) [
           doStuff(newSome);
        }
+    }
     WeakChangeListener<Some> weakSomeChangeListener = new WeakChangeListener<>(someChangeListener);
     
     // in constructor/initialize
@@ -47,7 +48,7 @@ One drawback is that - while registered as ChangeListener - the information abou
 
 The options in dispose
 
-- do nothing
+- do nothing (not an option - all manually added listeners __must__ be removed, see below)
 - remove listener, even though it is weak
 
     control.someProperty().removeListener(weakSomeChangeListener);
@@ -59,3 +60,72 @@ The options in dispose
     }
     control.someProperty().removeListener(weakSomeChangeListener);
 
+Turned out that the first is __not an option__: in most contexts it might not cause a memory leak, but still have malicious side-effects (like f.i. NPEs, IOOBEs, ..) in the time between skin disposal and the listener not yet gc'ed. After dispose, the skin is in an invalid state, it's invalid to call any of its methods (public or private doesn't matter).
+
+A typical example for a pattern causing an NPE without explicit cleanup/removal:
+
+    InvalidationListener someListener = e -> updateSome();
+    WeakInvalidationListener weakSomeListener = new WeakInvalidationListener(someListener);
+
+    // adding
+    control.someProperty().addListener(weakSomeListener);
+    
+    // update method
+    private void updateSome() {
+        // NPE   
+        getSkinnable().doStuff();
+    }
+
+== Anti-Patterns and their Fixes
+
+=== Intention to Remove, but Failing 
+
+There are several variants:
+
+==== https://bugs.openjdk.java.net/browse/JDK-8245282[Removing a different listener than has been added]
+
+    // in constructor
+    getNode().focusedProperty().addListener(this::focusChanged);
+
+    // in dispose
+    getNode().focusedProperty().removeListener(this::focusChanged); 
+
+The lambdas are different instances, so the removal doesn't do anything. Fix is to extract the listener into a field.
+
+==== https://bugs.openjdk.java.net/browse/JDK-8246195[Removing an eventHandler in a different role than it was added]
+
+    private final EventHandler<KeyEvent> keyEventListener = e -> {
+          ...
+    }
+
+    // in constructor
+    control.addEventFilter(KeyEvent.ANY, keyEventListener);
+
+    // in dispose
+    control.removeEventHandler(KeyEvent.ANY, keyEventListener);
+
+Obvious fix is to take great care to add/remove the same role ;)
+
+=== Listener not removable
+
+Happens if they are created on-the-fly, doesn't really matter whether strong or weak wrappers around the strong - as soon as there's no reference to added listener (or eventHandler) it cannot be removed.
+ 
+==== https://bugs.openjdk.java.net/browse/JDK-8246202[Adding a WeakListener]
+
+   itemsObserver = observable -> updateChoiceBoxItems();
+   control.itemsProperty().addListener(new WeakInvalidationListener(itemsObserver));
+
+==== Adding a Listener as lambda
+
+From PaginationSkin
+
+   control.maxPageIndicatorCountProperty().addListener(o -> {
+       resetIndiciesAndNav();
+   });
+
+
+
+
+
+
+ 
