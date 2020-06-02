@@ -1,3 +1,27 @@
+= Scope
+
+Many skin implementations misbehave when replacing them at runtime. The misbehavior is various, f.i.:
+
+Memory leaks:: in the control/skin pair the control is the long-lived and the skin the short-lived partner - so leaks will happen if the control (or any of its properties) holds a strong reference to the skin.
+
+Runtime errors after dispose:: happens if the skin is disposed without removing a listener/eventHandler that calls methods on the skin
+
+Runtime errors on replace:: happens on contract violation of dispose and/or incomplete cleanup of children
+
+== Lessons learned
+
+Listeners::
+
+all listeners added by the skin/behavior - weak or not - must be removed on dispose.
+
+EventHandlers::
+
+all eventHandlers added by the skin/behavior must be removed on dispose.
+
+Children::
+
+(suspected) all children added to the control must be removed.  
+
 == Memory Leaks in Skins and Behaviors
 
 Comment from https://github.com/openjdk/jfx/pull/147#issuecomment-602917764[Kevin]:: 
