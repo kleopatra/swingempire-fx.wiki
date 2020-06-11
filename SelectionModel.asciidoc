@@ -217,7 +217,7 @@ Tree Specifics
 ** win7 explorer, folder view: selection changes to parent 
 ** fx: selection changes to previous item 
 
-* Collapse branch which with selectedItem in its subtree
+* Collapse branch with selectedItem in its subtree
 ** Eclipse project tree: parent of item is focused, other selections lost (those not in the subtree?), selection not restored on re-expand
 ** FireFox Bookmark tree: selectedItem moved to collapsed parent, details view changed to parent, selection not restored on re-expand
 ** Win7 Explorer - lead moved to collapsed parent, detail view unchanged, selection restored on re-expand
