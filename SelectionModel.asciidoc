@@ -72,7 +72,7 @@ removed>>
 
 Requirements for the exact self-update on data changes might vary across applications, particularly for
 
-* removing the selectedItem (covered in https://javafx-jira.kenai.com/browse/RT-30931[RT-30931], though none of the suggestions by UX is actually implemented): options might be 
+* removing the selectedItem (covered in https://bugs.openjdk.java.net/browse/JDK-8091387[JDK-8091387] (was RT-30931), though none of the suggestions by UX is actually implemented): options might be 
 ** clear selectedIndex, keep focusedIndex unchanged - clears selectedItem
 ** keep selectedIndex/focusedIndex unchanged, implicitly changes selectedItem to the item following the removed item
 ** decrease selectedIndex/focusedIndex, implicitly changes selectedItem to the item preceding the removed item, which is implemented in all core models 
@@ -83,7 +83,7 @@ Requirements for the exact self-update on data changes might vary across applica
 ** increase selectedIndex/focusedIndex, implicitly changes the selectedItem to the item following the replaced item. This is implemented in all core models. Effectively treats the replaced as an insert-before. 
 ** keep selectedIndex/focusedIndex unchanged, implicitly changes the selectedItem to the replaced item
 
-* replacing all data, either by `items.setAll(....)` or `control.setItems(newItems)` - both are semantically equivalent, though core implementations https://javafx-jira.kenai.com/browse/RT-38899[don't honor the equivalence]
+* replacing all data, either by `items.setAll(....)` or `control.setItems(newItems)` - both are semantically equivalent, though core implementations https://bugs.openjdk.java.net/browse/JDK-8090204[don't honor the equivalence]
 ** clear all selection state
 ** keep selectedItem if contained in new data - this is implemented in core models
 ** keep selectedItem if it were external to the old data - this is implemented in core models
@@ -153,7 +153,9 @@ Notes:
  
 * when collapsing a TreeItem that contains the selectedItem in its subtree, the item itself gets selected in some contexts. Selections other than the selectedItem are removed. Might be added to <<Must-have configuration options, configuration options>>, see also <<Tree Specifics, Tree Specifics>>
 * while self-update is similar to the changes in list-backed selection, the "delta" in removes/adds must account for all expanded children of the subtree/s in question
-* right now (as of 8u40) correct self-update is not possible for core TreeItems because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://javafx-jira.kenai.com/browse/RT-39644. Particularly, this effects non-contiguous changes in the children. TreeItemX and TreeSimpleSelectionModel behave as expected (cough... modulo known issues ..).
+* right now (as of 8u40) correct self-update is not possible for core TreeItems because the implementation of TreeItem's reaction to changes of the children list is incorrect in not passing the change received from the list, see https://bugs.openjdk.java.net/browse/JDK-8090563[JDK-8090563] (was RT-39644). Particularly, this effects non-contiguous changes in the children. TreeItemX and TreeSimpleSelectionModel behave as expected (cough... modulo known issues ..).
+** update: https://bugs.openjdk.java.net/browse/JDK-8096243[fix of JDK-8096243] added a constructor with Change as parameter to TreeModificationEvent. This was (https://bugs.openjdk.java.net/browse/JDK-8094602)[removed as public api]. Internal code in TreeItem still can (and must!) use that new constructor when passing on a change from its children. Event handlers must use the package-private accessor to Change when reacting to list modifications.
+** there's an https://bugs.openjdk.java.net/browse/JDK-8090563[open bug report] (changed to RFE ;) requesting to open up both the constructor taking the change and the accessor to the change.
 
 [cols="3*", options = "header"]
 |===
@@ -208,7 +210,7 @@ Tree Specifics
 
 * Hiding a root that is the selectedItem needs special casing, could be a must-have configuration, options similar to removeAt
  
-** select and focus the first child of the root - implemented in core on fixing https://javafx-jira.kenai.com/browse/RT-40278[RT-40278]
+** select and focus the first child of the root - implemented in core on fixing https://bugs.openjdk.java.net/browse/JDK-8093317[JDK-8093317] (was RT-40278)
 ** clear selected, focus first child of root
 
 * Deleting a selected child might require different/more configuration options than a list
