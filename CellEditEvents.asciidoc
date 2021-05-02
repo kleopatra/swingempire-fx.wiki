@@ -189,6 +189,10 @@ The misbehaviour of TreeCell is hidden by a combination of two bugs: a) TreeView
 Looks like a simple oversight in Tree/Table cell .. can be fixed by .. adding the update. On the other: it might as well be an error introduced from incomplete editing spec. So whoever implemented the code, wasn't quite certain of what the cell should or should not do. 
 
 === Miscellaneous
+
+==== https://bugs.openjdk.java.net/browse/JDK-8188026[JDK-8188026 TextFieldXXCell: NPE on calling startEdit] 
+that's a contract violation (subclasses must not strengthen precondition) implemented in (probably all) cells in package xx.cell - actually, the violation is tested as expected (which definitely is wrong)
+
 ==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
 
