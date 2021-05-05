@@ -62,7 +62,7 @@ https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePositio
 |okay
 
 |cancelOnCell
-|okay
+|https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226:] index -1 (?)
 |okay
 |okay
 
@@ -71,13 +71,13 @@ https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229:] null tablePositio
 |2 events (commit + cancel) <<Note Table, [*]>>
 |2 events (commit + cancel) <<Note Tree, [**]>>
 
-|changeEditOnControl top-down
-|cancel with startIndex
+|changeEditOnControl top-down (?)
+|https://bugs.openjdk.java.net/browse/JDK-8165214[JDK-8165214] cancel with startIndex
 |cancel with start position
 |okay
 
-|changeEditOnControl bottom-up
-|cancel with startIndex
+|changeEditOnControl bottom-up (?)
+|https://bugs.openjdk.java.net/browse/JDK-8165214[JDK-8165214] cancel with startIndex
 |cancel with start position
 |okay
 
