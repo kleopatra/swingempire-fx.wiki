@@ -52,13 +52,13 @@ Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingemp
 |fixed - https://bugs.openjdk.java.net/browse/JDK-8187432[ +++<del>+++JDK-8187432+++</del>+++:] index -1
 |https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
 
-fixed - https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+++<del>+++:] null tablePosition 
+to do - report: null tablePosition 
 |https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
 
 
 |cancelOnControl
 |fixed - https://bugs.openjdk.java.net/browse/JDK-8187226[+++<del>+++JDK-8187226+++<del>+++:] index -1
-|fixed https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+++<del>+++:] null tablePosition
+|fixed - https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+++<del>+++:] null tablePosition
 |okay
 
 |cancelOnCell
@@ -73,12 +73,12 @@ fixed - https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+
 
 |changeEditOnControl top-down (?)
 |fixed - https://bugs.openjdk.java.net/browse/JDK-8165214[+++<del>+++JDK-8165214+++<del>+++] cancel with startIndex
-|cancel with start position
+|fixed? cancel with start position
 |okay
 
 |changeEditOnControl bottom-up (?)
 |fixed - https://bugs.openjdk.java.net/browse/JDK-8165214[+++<del>+++JDK-8165214+++<del>+++] cancel with startIndex
-|cancel with start position
+|fixed? cancel with start position
 |okay
 
 |default handler on control
@@ -125,8 +125,6 @@ list.fireEvent(new ListView.EditEvent<T>(list,
     getIndex()); // <--- this is correct, use cell index
 list.edit(getIndex());
 ----
-
-Note: as of fx18, all in this block are fixed.
 
 === Incorrect editCancelEvent on commitEdit
 
