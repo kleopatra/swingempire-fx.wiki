@@ -39,7 +39,35 @@ Options to fix would be
 - either remove the null check
 - or specify that null isn't allowed
 
-Could not find any reason for the second - the table is passed as source to super and never used internally - decided to go for the first. Doing so produced a failing test in TableColumnTest:
+Could not find any reason for the second - the table is passed as source to super and never used internally - decided to go for the first. Doing so produced a failing test in TableColumnTest (see below).
+
+=== NPE on accessing event state
+
+Failing test: 
+
+    @Test
+    public void testNullTablePositionGetTableView() {
+        CellEditEvent<String, String> ev = new CellEditEvent<>(table, null, editAnyEvent(), null);
+        assertNull("table must be null if pos is null", ev.getTableView());
+    }
+
+Due to: 
+
+     public TableView<S> getTableView() {
+         return pos.getTableView();
+     }
+
+
+Obvious fix - guard against null:
+
+     public TableView<S> getTableView() {
+        return pos != null ? pos.getTableView() : null;
+     }
+
+
+=== Trip into history
+
+Test failure after fix (in particular, after removing the fast-fail code for table null in constructor)
 
     @Test(expected=NullPointerException.class)
     public void defaultOnEditCommitHandlerDealsWithNullTableView() {
@@ -57,8 +85,6 @@ Which looks a bit weird:
 - friction between name and exception annotation: dealsWith and expecting an exception seems contradictory 
 
 Removing the annotation makes the test pass .. but doesn't really test how the default handler copes with null table _on the event_: as long as the tablePosition carries a not null table, it will pass even though the handler is misbehaving.
-
-=== Trip into history
 
 There's also a similar old test for null TablePosition:
 
@@ -101,30 +127,6 @@ Reinserting the guard makes the test (with removed expected annotation) fail wit
 	at javafx.controls/javafx.scene.control.TableColumn$CellEditEvent.<init>(TableColumn.java:790)
 
 The guard against TablePosition was removed while fixing https://bugs.openjdk.java.net/browse/JDK-8120610[JDK-8120610 - EditingCellProperty is not set to null] (old was: RT-31727). 
-
-=== NPE on accessing event state
-
-Failing test: 
-
-    @Test
-    public void testNullTablePositionGetTableView() {
-        CellEditEvent<String, String> ev = new CellEditEvent<>(table, null, editAnyEvent(), null);
-        assertNull("table must be null if pos is null", ev.getTableView());
-    }
-
-Due to: 
-
-     public TableView<S> getTableView() {
-         return pos.getTableView();
-     }
-
-
-Obvious fix - guard against null:
-
-     public TableView<S> getTableView() {
-        return pos != null ? pos.getTableView() : null;
-     }
-
 
 
 
