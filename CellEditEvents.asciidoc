@@ -100,10 +100,10 @@ Basically, there are three groups of common issues:
 
 === Incorrect edit location on editXXEvent
 
-==== https://bugs.openjdk.java.net/browse/JDK-8165214[JDK-8165214 ListView.EditEvent.getIndex() does not return the correct index]
-==== https://bugs.openjdk.java.net/browse/JDK-8187226[JDK-8187226 ListView: EditEvent on cancel has incorrect index]
-==== https://bugs.openjdk.java.net/browse/JDK-8187432[JDK-8187432 ListView: EditEvent on start has incorrect index]
-==== https://bugs.openjdk.java.net/browse/JDK-8187229[JDK-8187229 TableView: NPE on access of event state on cancel]
+==== https://bugs.openjdk.java.net/browse/JDK-8165214[+++<del>+++JDK-8165214+++<del>+++ ListView.EditEvent.getIndex() does not return the correct index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187226[+++<del>+++JDK-8187226+++<del>+++ ListView: EditEvent on cancel has incorrect index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187432[+++<del>+++JDK-8187432+++<del>+++ ListView: EditEvent on start has incorrect index]
+==== https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+++<del>+++ TableView: NPE on access of event state on cancel]
 
 The reason is code like:
 
@@ -128,7 +128,7 @@ list.edit(getIndex());
 
 === Incorrect editCancelEvent on commitEdit
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307 ListView: receives editCancel event when edit is committed]
+==== https://bugs.openjdk.java.net/browse/JDK-8187307[+++<del>+++JDK-8187307+++<del>+++ ListView: receives editCancel event when edit is committed]
 
 This issue is directly observable for ListView, but virulent for <<Note Table, TableView>> and <<Note Tree, Tree>> as well. 
 The reason is that the skin rudely cancels edits when receiving any change notification from the underlying items/list. That was introduced as fix to data corruption on re-use of cells. 
@@ -185,13 +185,13 @@ The misbehaviour of TreeCell is hidden by a combination of two bugs: a) TreeView
 
 === Edit Location on control not updated
 
-==== https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474 TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
+==== https://bugs.openjdk.java.net/browse/JDK-8187474[+++<del>+++JDK-8187474+++<del>+++ TableCell, TreeCell: editingCell/Item not updated in cell.startEdit]
 
 Looks like a simple oversight in Tree/Table cell .. can be fixed by .. adding the update. On the other: it might as well be an error introduced from incomplete editing spec. So whoever implemented the code, wasn't quite certain of what the cell should or should not do. 
 
 === Miscellaneous
 
-==== https://bugs.openjdk.java.net/browse/JDK-8188026[JDK-8188026 TextFieldXXCell: NPE on calling startEdit] 
+==== https://bugs.openjdk.java.net/browse/JDK-8188026[+++<del>+++JDK-8188026+++<del>+++ TextFieldXXCell: NPE on calling startEdit] 
 that's a contract violation (subclasses must not strengthen precondition) implemented in (probably all) cells in package xx.cell - actually, the violation is tested as expected (which definitely is wrong)
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
