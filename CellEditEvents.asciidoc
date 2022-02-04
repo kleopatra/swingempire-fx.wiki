@@ -34,7 +34,7 @@ The tasks in all (?) transition methods:
 * update edit location on control
 * update visual state of cell
 
-Note: there's an https://bugs.openjdk.java.net/browse/JDK-8264127[open issue JDK-8264127] on ListCell (what about the other cell impl?) in not updating its editing flag after re-use.
+Note: there was an https://bugs.openjdk.java.net/browse/JDK-8264127[issue +++<del>+++JDK-8264127+++<del>+++] on ListCell (and other cell impls, see references in the report) in not updating its editing flag after re-use.
 
 == Tested (Mis-)Behaviour
 
@@ -50,10 +50,10 @@ Summary of https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingemp
 
 |startOnCell
 |fixed - https://bugs.openjdk.java.net/browse/JDK-8187432[ +++<del>+++JDK-8187432+++</del>+++:] index -1
-|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+|https://bugs.openjdk.java.net/browse/JDK-8187474[+++<del>+++JDK-8187474+++<del>+++:] control editLocation not updated
 
 fixed - https://bugs.openjdk.java.net/browse/JDK-8271484[+++<del>+++JDK-8271484+++</del>+++]: null tablePosition 
-|https://bugs.openjdk.java.net/browse/JDK-8187474[JDK-8187474:] control editLocation not updated
+|https://bugs.openjdk.java.net/browse/JDK-8187474[+++<del>+++JDK-8187474+++<del>+++:] control editLocation not updated
 
 
 |cancelOnControl
@@ -67,7 +67,7 @@ fixed - https://bugs.openjdk.java.net/browse/JDK-8271484[+++<del>+++JDK-8271484+
 |okay
 
 |commitOnCell
-|https://bugs.openjdk.java.net/browse/JDK-8187307[JDK-8187307:] 2 events (commit + cancel)
+|https://bugs.openjdk.java.net/browse/JDK-8187307[+++<del>+++JDK-8187307+++<del>+++:] 2 events (commit + cancel)
 |2 events (commit + cancel) <<Note Table, [*]>>
 |2 events (commit + cancel) <<Note Tree, [**]>>
 
