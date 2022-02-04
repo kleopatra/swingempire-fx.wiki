@@ -84,7 +84,7 @@ fixed - https://bugs.openjdk.java.net/browse/JDK-8271484[+++<del>+++JDK-8271484+
 |default handler on control
 |commit
 |commit
-|https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473:] none
+|https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309:] none
 
 |sets data in commitEdit
 |no
@@ -100,7 +100,7 @@ Basically, there are three groups of common issues:
 
 === Incorrect edit location on editXXEvent
 
-==== https://bugs.openjdk.java.net/browse/JDK-8165214[+++<del>+++JDK-8165214+++<del>+++ ListView.EditEvent.getIndex() does not return the correct index]
+==== https://bugs.openjdk.java.net/browse/JDK-8165214[ +++<del>+++JDK-8165214+++<del>+++ ListView.EditEvent.getIndex() does not return the correct index]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187226[+++<del>+++JDK-8187226+++<del>+++ ListView: EditEvent on cancel has incorrect index]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187432[+++<del>+++JDK-8187432+++<del>+++ ListView: EditEvent on start has incorrect index]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187229[+++<del>+++JDK-8187229+++<del>+++ TableView: NPE on access of event state on cancel]
@@ -151,6 +151,19 @@ if (ignoreCancel) return;
 ...
 ----
 
+===== Actual fix 
+
+Uniform sequence of handling in commitEdit:
+
+1. switch out off editing state
+2. fire editEvent
+3. update visuals
+4. reset control's editing location (to not editing)
+
+Note that the visuals are still not quite right if the handler commits the the value to something != edited value (f.i. rejects the edit completely) - in this case the cell doesn't update itself to the actual value, https://bugs.openjdk.java.net/browse/JDK-8187314[JDK-8187314].
+
+===== Historic musings
+
 A cleaner fix (not fully testet yet) seems to be to change the sequence of handling.
 
 Is in core (fx9):
@@ -197,11 +210,11 @@ that's a contract violation (subclasses must not strengthen precondition) implem
 ==== https://bugs.openjdk.java.net/browse/JDK-8187473[JDK-8187473 TreeView: must have default editCommit handler]
 ==== https://bugs.openjdk.java.net/browse/JDK-8187309[JDK-8187309 TreeCell: must not interfere with custom commitHandler]
 
-These two are unique to TreeCell/-View with the latter being a consequence of the former: because of the missing default handler the cell felt obliged to jump in and update the data itself. Again, incomplete/unclear specification might be the underlying trigger. 
+These two are unique to TreeCell/-View with the latter being a consequence of the former: because of the missing default handler the cell felt obliged to jump in and update the data itself. Merged (former closed as duplicate of the latter), the fix is to move the saving code from the cell into a default commit handler on TreeView (currently - Feb. 2022 - in review) 
 
 ==== https://bugs.openjdk.java.net/browse/JDK-8187314[JDK-8187314 TableViewCell: must show backing data always]
 
-This seems to be unique (checked ListView which is okay, not checked for TreeView) to TableCell, even though code that produces the misbehaviour is similar in all cells:
+This is showing directly only for TableCell (ListView has internal forced layout which ultimately leads to updating the cell state correctly, TreeCell wasn't effected due to incorrect cell update), the code that produces the misbehaviour is similar in all cells:
 
 [source, java]
 ----
@@ -218,6 +231,6 @@ Event.fireEvent(getTableColumn(), editEvent);
 updateItem(newValue, false); // <- wrong value if handler rejected commit
 ----
 
-=== PoC implementations for List/Table/TreeCell
+=== (Historic) PoC implementations for List/Table/TreeCell 
 
 They are prefixed with `Debug` and reside in https://github.com/kleopatra/swingempire-fx/tree/master9/fx8-swingempire/src/java/de/swingempire/fx/scene/control/cell[cell package], with (currently ;) https://github.com/kleopatra/swingempire-fx/blob/master9/fx8-swingempire/src/test/de/swingempire/fx/scene/control/cell/DebugCellTest.java[passing tests] 
