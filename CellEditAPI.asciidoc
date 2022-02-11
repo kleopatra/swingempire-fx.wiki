@@ -99,7 +99,7 @@ protected T getEditedValue() {
 
 ==== Use-cases to Terminate an Edit
 
-Note: this is the https://github.com/kleopatra/swingempire-fx/wiki/CellEditing[table from an early analysis], replacing the a actual column with how to solve with the new api.
+Note: this is the https://github.com/kleopatra/swingempire-fx/wiki/CellEditing[table from an early analysis], replacing the content of the _Actual_ column with how to solve the requirement with the new api.
 
 |===
 |Description |Target |Required |Actual
