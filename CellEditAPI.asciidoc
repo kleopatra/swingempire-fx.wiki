@@ -31,6 +31,10 @@ stopEdit:: commits or cancels the edit at the current edit location, the choice 
 
 defaultStopEditAction:: controls whether a stop results in a commit or cancel (default is cancel) 
 
+Having dedicated commit api allows a clear separation of tasks on commit: 
+
+- the editCommitHandler is responsible for saving the edited value
+- commit is responsible for updating view editing state, can be overridden to do additional work (f.i. editing next cell, adding and editing a new item)
 
 Note: for backward compatibility, the current editing locations will be deprecated, but be kept sync'ed to the new.
 
