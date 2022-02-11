@@ -94,3 +94,75 @@ protected T getEditedValue() {
     return getConverter().fromString(textField.getText());
 }
 ----
+
+== Steps to a Solution 
+
+==== Use-cases to Terminate an Edit
+
+Note: this is the https://github.com/kleopatra/swingempire-fx/wiki/CellEditing[table from an early analysis], replacing the a actual column with how to solve with the new api.
+
+|===
+|Description |Target |Required |Actual
+
+|definite user gesture to terminate
+|editing component
+|commit/cancel as per gesture
+|cell.commit/cancel
+
+|definite user gesture to start editing elsewhere
+|other cell (hot key, button)
+|implicit request to terminate ongoing edit, vetoable
+|view.startEdit(cellCoordinate), cancel/commit controlled by defaultStopEditAction, not vetoable
+
+|navigate off editing cell, stay inside view
+|other cell? view?
+|configurable terminate, default commit-on-terminate
+|view.stopEdit(), cancel/commit controlled by defaultStopEditAction
+
+|navigate off editing cell to outside of view
+|editing cell? view?
+|configurable terminate, default commit-on-terminate
+|nothing (keeps editing), custom focus listeners can call view.stopEdit()
+
+|scroll cell off visible area
+|virtual flow
+|configurable terminate, default commit-on-terminate
+|cell ends its own editing state, does not change view editing state
+
+|resize column
+|?
+|configurable, default keep editing (if visibility isn't affected?)
+|?
+
+|hide/remove/insert column
+|?
+|configurable, default keep editing (if not editing column?)
+|?
+
+|insert/remove rows
+|?
+|configurable, default keep editing (if not editing row?)
+|nothing, TBD: view must update its editing state as appropriate
+
+|sort column
+|?
+|configurable, default?
+|?
+
+|resize view
+|?
+|configurable, default keep editing
+|?
+
+|===
+
+
+==== Specify Requirements
+
+Just a reminder .. need concrete use-cases
+
+* configurable focusLost behaviour (per app, per table, per cell): configurable per table, custom code can use a factory to create its tables. TBD: if needed, we can make the defaultStopEditAction a stylableProperty and configure it via css
+* configurable hook for validation (reject and go back, reject and abort, ...) - application task?
+* consider scrolling the editable cell out off the viewport: cell ends its own editing state on re-use, does not change view's editing state
+* ...
+
