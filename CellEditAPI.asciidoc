@@ -1,0 +1,96 @@
+NOTE: draft of api changes to support https://bugs.openjdk.java.net/browse/JDK-8089514[JDK-8089514 and related issues]
+
+== Overview of Improved Editing API
+
+The basic idea is to move the control of how/when/what happens on edit state transitions completely into the control. All collaborators must have the means to express their wishes and changes semantically (vs. a mere on/off via of an index) and use them.
+
+- EditState: enhanced property that denotes changes of a control's editing
+- Control: semantic methods to start/terminate (stop, commit, cancel)
+- Cell: expose hook to modify reaction to focusLost and access intermediate edited value
+- XXCell: listen to / use enhanced edit api to update itself and control's edit static
+
+Currently, there's an https://github.com/kleopatra/jfx/tree/dokeep-edit-api-editstate[early draft] (ListView/-Cell only) with a https://gist.github.com/kleopatra/447344183e017537c21f7905a062396d[driver at gist].
+
+== Details
+
+=== EditState
+
+That's the new kid on the block: it carries a Location (f.i. the index) and the requested transition (f.i. commit). The latter allows listeners to act accordingly.
+
+=== Edit API on Control
+
+A virtualized control has semantic edit api 
+
+startEdit(EditState):: starts the edit at the given new location, stops an edit at another location
+
+commitEdit:: commits the edit at the current edit location
+
+cancelEdit:: cancels the edit at the current edit location
+
+stopEdit:: commits or cancels the edit at the current edit location, the choice is controlled by the defaultStopEditAction
+
+defaultStopEditAction:: controls whether a stop results in a commit or cancel (default is cancel) 
+
+
+Note: for backward compatibility, the current editing locations will be deprecated, but be kept sync'ed to the new.
+
+=== Cell
+
+The base cell registers a listener to its focusedProperty to switch itself off editing on focusLost. To allow control about _how_ to end the edit, we add two methods
+
+[source, java]
+----
+/**
+ * Callback from invalidation listener to focused property.
+ * <p>
+ * This implementation calls cancelEdit.
+ */
+protected void focusLostWileEditing()
+
+/**
+ * Returns the edited value. Meant for subclasses to
+ * override to return a value while editing. If not possible to convert the
+ * current edited value to an item, it should return the
+ * item itself.
+ * <p>
+ * This implementation returns the item.
+ * @return
+ */
+protected T getEditedValue()
+
+----
+
+=== XXCell
+
+==== Base (XX == List)
+
+Listens to control's editStateProperty and adjust its own editing state accordingly. In all xxEdit methods, uses the corresponding xxEdit method on the control, if needed.
+
+Overrides the focus listener callback to stop the control's edit:
+
+[source, java]
+----
+/**
+ * Overridden to stop editing on ListView.
+ */
+@Override
+protected void focusLostWileEditing() {
+   // tbd: null guard, fall-back to super
+   getListView().stopEdit();
+}
+----
+
+ListCellBehavior must use the new api.
+
+==== Cells with editable control 
+
+Overrides getEditedValue to return the current value, if possible.
+
+[source, java]
+----
+@Override
+protected T getEditedValue() {
+    if (getConverter() == null || textField == null) return super.getEditedValue();
+    return getConverter().fromString(textField.getText());
+}
+----
