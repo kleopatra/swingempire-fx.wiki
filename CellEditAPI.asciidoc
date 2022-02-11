@@ -1,6 +1,6 @@
 NOTE: draft of api changes to support https://bugs.openjdk.java.net/browse/JDK-8089514[JDK-8089514 and related issues]
 
-== Overview of Improved Editing API
+== Overview of Editing API
 
 The basic idea is to move the control of how/when/what happens on edit state transitions completely into the control. All collaborators must have the means to express their wishes and changes semantically (vs. a mere on/off via of an index) and use them.
 
