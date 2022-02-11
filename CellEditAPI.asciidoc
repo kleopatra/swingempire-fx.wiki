@@ -84,7 +84,7 @@ ListCellBehavior must use the new api.
 
 ==== Cells with editable control 
 
-Overrides getEditedValue to return the current value, if possible.
+TextFieldListCell overrides getEditedValue to return the current value, if possible.
 
 [source, java]
 ----
