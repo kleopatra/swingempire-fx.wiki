@@ -1,5 +1,21 @@
 NOTE: draft of api changes to support https://bugs.openjdk.java.net/browse/JDK-8089514[JDK-8089514 and related issues]
 
+== Summary
+
+Provide support to commit an edit in virtualized controls programatically.
+
+== Problem
+
+A complete set of edit state transitions is start (OFF to ON at a certain location), cancel (ON to OFF, discarding the edited value), commit (ON to OFF, saving the edited value).
+
+For all virtualized controls, the API for these transitions is incomplete: it's a location that denotes "editing" if in-range of the items and "not-editing" if null/-1. As such it covers start and cancel, but is missing commit. Consequently there's no way for code outside the editing cell to request to save an edited value if an edit should be stopped (f.i. when clicking elsewhere, loosing focus, replacing an item ..). Client code tries to hack around the missing piece, but is hampered by internal code that faces the same limitation and ends by cancel.
+
+Technically, a request for a transition of editing state is broadcasted from the control to interested parties (in particular, the cells) by changing a property which represents the editing location, f.i. as simple as an editingIndex. Being a simple Integer, it's not rich enough to carry any additional information. 
+
+== Solution
+
+Enhance the property that represents editing state to carry both a location and a request what to do at that location. Add API covering the complete set of start, cancel, commit by using it.  
+
 == Overview of Edit API
 
 The basic idea is to move the control of how/when/what happens on edit state transitions completely into the control. All collaborators must have the means to express their wishes and changes semantically (vs. a mere on/off via of an index) and use them.
